@@ -15,6 +15,7 @@ function render(top=true){
   const screens={home,train:trainPage,learn:learnPage,treasure:treasurePage,play:playBody,mark:examMark,finish:finishPage,duo:duoPage,race:racePage};
   const normal=homePages.includes(page);
   root.innerHTML=(normal?nav():'')+(screens[page]||home)()+(normal?footer():'');
+  if(page==='home')window.nessieMove?.show();
   if(!permanent&&normal)root.insertAdjacentHTML('afterbegin','<div class="warning">Dieser Browser speichert nur für diese Sitzung. Sichere deinen Stand über „Hilfe & Spielstand“.</div>');
   if(top)scrollTo({top:0,left:0,behavior:'instant'});
   if(page==='play')showTask(true);
@@ -52,11 +53,12 @@ function rest(){
 function help(){
   modal('Hilfe & Spielstand','<h3>Erst einmal nur drei Minuten</h3><p>Starte auf der Seite „Abenteuer“ mit der ersten Mission. Jede Mission gibt einen Buchstaben für die Truhe. Es gibt keine gesperrten Themen. Du darfst auch mit Tag 2 anfangen.</p><p>Die Eingabetaste prüft deine Antwort. Nach einem Treffer drückst du sie noch einmal zum Weitergehen. Für eine Pause nutze das × oben links.</p><p>Über „Training“ kannst du dir eine Runde zusammenstellen und Pausen fortsetzen. Nutze das Lautsprechersymbol oben für Spieltöne. Die Hörtexte spielst du immer selbst ab.</p><div class="row space">'+btn('learn:plan','Plan für beide Tage','btn soft','flag')+btn('paper','Papiermission','btn ghost','printer')+btn('joke','Witzpause','btn ghost','smile')+btn('nick','Spitzname','btn ghost','pen')+'</div>'+
     '<hr><h3>Dein Stand gehört dir</h3><p>Aufgaben, Texte und Sterne bleiben in diesem Browser, auf diesem Gerät und unter dieser Adresse. Eine andere Adresse oder die Offline-Datei hat einen eigenen Stand. Speichere für einen Wechsel deine Sicherung und lade sie dort wieder.</p><p class="muted">Die Sicherung enthält auch deine selbst geschriebenen Texte. Bewahre sie bei dir auf.</p><div class="row space">'+btn('export','Stand sichern','btn','bag')+btn('import','Stand laden','btn ghost','book')+'</div>'+
+    (window.nessieMove?'<p class="space">'+btn('seeMove','Alten Stand von GitHub holen','link','star')+'</p>':'')+
     (location.protocol!=='file:'||!MEDIA['loch.webp']?'<p class="space"><a class="link" href="./Nessie-Quest.html" download="Nessie-Quest.html">'+ic('bag')+' Offline-Datei herunterladen</a></p>':'')+
     '<hr><div class="row between">'+btn('about','Über diese Lernseite','link','info')+btn('reset','Neu anfangen','link')+'</div>');
 }
 function about(){
-  modal('Über Nessie Quest','<p>Englisch Klasse 7. Dieses unabhängige Lernspiel passt zu Green Line 2, Unit 2 (S. 36–43, 166–170 und 190–193).</p><p>Die Hörtexte und Aufgaben sind neue Übungen. Der Dinner-Text greift Hollys Geschichte auf. Die Legendenerzählungen über Annie und Bobby sind frei nacherzählt. Wortzahlen, Dauer und Verb-Auswahl sind Übungsvorschläge. Freie Antworten vergleichst du selbst. Es gibt keine Notenprognose.</p><p>Die Online-Version lädt ihre Dateien von GitHub Pages. Dein Spielstand bleibt im Browser. In der Offline-Datei sind alle Medien enthalten, sie schickt keine Eingaben ins Netz.</p>'+
+  modal('Über Nessie Quest','<p>Englisch Klasse 7. Dieses unabhängige Lernspiel passt zu Green Line 2, Unit 2 (S. 36–43, 166–170 und 190–193).</p><p>Die Hörtexte und Aufgaben sind neue Übungen. Der Dinner-Text greift Hollys Geschichte auf. Die Legendenerzählungen über Annie und Bobby sind frei nacherzählt. Wortzahlen, Dauer und Verb-Auswahl sind Übungsvorschläge. Freie Antworten vergleichst du selbst. Es gibt keine Notenprognose.</p><p>Die Online-Version lädt ihre Dateien von Cloudflare. Dein Spielstand bleibt im Browser. In der Offline-Datei sind alle Medien enthalten, sie schickt keine Eingaben ins Netz.</p>'+
     (writingCoach.available()?'<p><b>Freiwilliger Schreibcoach</b><br>'+esc(writingCoach.info)+' Der Zugangscode wird für die Freigabe übermittelt. KI kann sich irren. Die Vorschläge beeinflussen keine Sterne. Modell bei Cloudflare · gpt-oss-120b.</p>':'')+
     '<details><summary>Illustrationen und Ton</summary><p>Illustrationen für Nessie Quest mit OpenAI ImageGen. Die englischen Aufnahmen wurden lokal mit Piper erstellt. Stimmen „Cori“ (britisches Englisch, Trainingsmaterial von LibriVox) und „Alba“ (britisches Englisch, University of Edinburgh, Datensatz CC BY 4.0, datashare.ed.ac.uk/handle/10283/3270). Die englischen Sätze sind synthetisch gesprochen. Bei einzelnen Wörtern kann die Aussprache leicht abweichen.</p></details>'+
     ['fredoka','nunito'].map(font=>'<details><summary>Schriftlizenz · '+font[0].toUpperCase()+font.slice(1)+'</summary><p class="license">'+esc(MEDIA[font+'-LICENSE.txt'])+'</p></details>').join(''));
@@ -65,8 +67,8 @@ function exportState(){
   const el=document.createElement('a');const link=URL.createObjectURL(new Blob([JSON.stringify({nessie:1,state:st})],{type:'application/json'}));
   el.href=link;el.download='Nessie-Spielstand-'+today()+'.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(link),3000);
 }
-let pendingState;
-function loadState(file){
+let pendingState,pendingMove=false;
+function loadState(file,moved=false){
   const read=new FileReader();
   if(!file||file.size>3000000){toast('Bitte wähle eine kleine Nessie-Sicherung.');return;}
   read.onload=()=>{
@@ -103,8 +105,9 @@ function loadState(file){
           if(q.kind==='build'&&[...a.order,...a.pieces].some(i=>!q.blocks[i]))throw Error();
         }
       }
-      pendingState=n;
-      modal('Diesen Stand laden?','<p>Die Sicherung hat '+n.stars+' Sterne. Dein bisheriger Stand in diesem Browser wird ersetzt. Bei Bedarf sichere ihn vorher.</p><div class="row space">'+btn('close','Abbrechen','btn ghost')+btn('export','Bisherigen sichern','btn soft')+btn('applyState','Laden','btn')+'</div>');
+      if(moved&&(!dialog.open||!dialog.querySelector('.move-result')))return;
+      pendingState=n;pendingMove=moved;
+      modal('Diesen Stand laden?','<p>Die Sicherung hat <b>'+n.stars+' Sterne</b>. Hier hast du gerade '+st.stars+' Sterne. Mit „Laden“ ersetzt du den Stand auf dieser Seite. Du kannst ihn vorher sichern.'+(moved?' Auf der alten Seite bleibt dein Stand erhalten.':'')+'</p><div class="row space">'+btn('close','Abbrechen','btn ghost')+btn('export','Bisherigen sichern','btn soft')+btn('applyState','Laden','btn')+'</div>');
     }catch{modal('Das hat nicht geklappt','<p>Die Datei ist keine passende Nessie-Sicherung. Dein bisheriger Spielstand bleibt erhalten.</p>');}
   };
   read.readAsText(file);
@@ -166,9 +169,12 @@ function act(command){
     case 'about':return about();
     case 'reset':return modal('Wirklich neu anfangen?','<p>Alle Texte, Sterne und Fortschritte in diesem Browser werden gelöscht. Du kannst sie vorher sichern.</p><div class="row space">'+btn('close','Behalten','btn')+btn('export','Sichern','btn soft')+btn('resetSure','Alles zurücksetzen','link')+'</div>');
     case 'resetSure':writingCoach.forget();nickname='';try{localStorage.removeItem(nickKey);}catch{}st=blankState();save();active=null;return go('home');
+    case 'seeMove':return window.nessieMove?.prompt();
+    case 'getMove':return window.nessieMove?.get();
+    case 'laterMove':window.nessieMove?.dismiss();return toast('Du findest die Übernahme unter Hilfe & Spielstand.');
     case 'export':return exportState();
     case 'import':{const pick=document.createElement('input');pick.type='file';pick.accept='.json';pick.onchange=()=>loadState(pick.files[0]);pick.click();return;}
-    case 'applyState':if(pendingState){st={...blankState(),...pendingState};pendingState=null;save();active=null;go('home');}return;
+    case 'applyState':if(pendingState){st={...blankState(),...pendingState};pendingState=null;save();if(pendingMove&&permanent)window.nessieMove?.dismiss();pendingMove=false;active=null;go('home');}return;
     case 'lastrecap':return modal(st.last.title,recap(st.last),true);
     case 'examrecap':return modal(st.exam.title,recap(st.exam),true);
     case 'print':window.print();return;
@@ -252,4 +258,4 @@ addEventListener('storage',e=>{
     if(page!=='duo'&&page!=='race')render(false);
   }catch{}
 });
-save();render(true);paperLink();radioLink();writingCoach.link();
+save();render(true);paperLink();radioLink();writingCoach.link();window.nessieMove?.openLink();

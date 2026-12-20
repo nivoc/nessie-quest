@@ -3,7 +3,7 @@ const lookKey=storageKey+'.look';
 const artThemes=[
   {id:'original',name:'Original',path:'',paper:'#f5faf8',text:'Leuchtende Farben und ein Hauch Magie'},
   {id:'nord',name:'Nordisch',path:'nord/',paper:'#f8f6ed',text:'Klare Formen, Papier und Druckfarbe'},
-  {id:'farbspiel',name:'Farbspiel',path:'farbspiel/',paper:'#fffbf1',text:'Rot, Rosa und Gelb im Sonnenlicht'}
+  {id:'farbspiel',name:'Farbspiel',path:'farbspiel/',paper:'#fffbf1',text:'Papierschnitt in Rot, Rosa und Gelb'}
 ];
 const findArt=id=>artThemes.find(t=>t.id===id);
 let artMode='original';

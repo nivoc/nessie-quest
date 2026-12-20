@@ -1,7 +1,7 @@
 // Optionales Familienangebot auf der öffentlichen Lernseite. Keine Verbindung beim Laden oder Tippen.
 const writingCoach=(()=>{
   const endpoint='https://nessie-schreibcoach.nivoc.workers.dev/api/tipp';
-  const online=location.origin==='https://nivoc.github.io'&&location.pathname.startsWith('/nessie-quest/')&&!MEDIA['loch.webp'];
+  const online=location.origin==='https://nessie.nivoc.workers.dev'&&!MEDIA['loch.webp'];
   const available=()=>online&&Date.now()<Date.parse('2026-12-24T00:00:00+01:00');
   const results=new WeakMap();
   let familyCode='',pending=null;

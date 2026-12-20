@@ -964,7 +964,7 @@ html[data-look=nord]{--ink:#153943;--blue:#234d55;--muted:#49656a;--teal:#086f6e
   .picture-cards .sheet-pdf svg{display:inline}
 }
 @media print{.picture-cards{display:none}}
-/* Farbspiel · Lackfarben und klare Kanten wie beim kleinen Bühnenmodell */
+/* Farbspiel · Papierflächen in Rot, Rosa und Gelb */
 html[data-look=farbspiel]{
   --paper:#fffbf1;--ink:#401b20;--blue:#582e31;--muted:#735251;
   --teal:#9d2521;--deep:#702128;--red:#b51e15;--mint:#ffe0dc;
@@ -975,7 +975,7 @@ html[data-look=farbspiel]{
 [data-look=farbspiel] :is(.navbtn:not([aria-current]),.kicker,.hero .mini){color:var(--blue);text-shadow:none}
 [data-look=farbspiel] :is(.navbtn,.choice,.switch,.btn,.case-invite,.hero,.quest,.tilebtn,.barbox,.surface,.paper-banner,.sheet,dialog){border-radius:8px}
 [data-look=farbspiel] :is(.hero,.btn,.paper-banner .btn,.num,.duration,.case-ribbon){box-shadow:none}
-[data-look=farbspiel] .hero{background:#ffefbd}
+[data-look=farbspiel] .hero{background:#ffe9a3}
 [data-look=farbspiel] .btn.gold{background:#b91c12;color:white}
 [data-look=farbspiel] .btn.gold svg{color:#fff3c1}
 [data-look=farbspiel] .btn.gold:hover{background:#8f1b18}
@@ -987,11 +987,14 @@ html[data-look=farbspiel]{
 [data-look=farbspiel] .paper-dots span{transform:none;border-radius:4px}
 [data-look=farbspiel] .paper-dots span:not(.marked){background:#fff4d4;border-color:#c88947}
 [data-look=farbspiel] .banner-head small{color:#853126}
-[data-look=farbspiel] .scene{aspect-ratio:1.27;background:#ffedc7}
+[data-look=farbspiel] .scene{aspect-ratio:1.18;background:#ffedc7}
 [data-look=farbspiel] .scene img{object-position:center 53%}
 [data-look=farbspiel] :is(.scene img[data-art=map-4],.scene img[data-art=map-9],.scene img[data-art=map-10]){object-position:center 65%}
 [data-look=farbspiel] :is(.scene img[data-art=map-2],.scene img[data-art=map-3],.scene img[data-art=map-6],.scene img[data-art=map-8],.scene img[data-art=map-11]){object-position:center 26%}
-[data-look=farbspiel] .scene img[data-art=map-1]{object-position:center 14%}
+[data-look=farbspiel] .scene img[data-art=map-1]{object-position:center 30%}
+[data-look=farbspiel] .scene img[data-art=map-9]{object-position:center 92%}
+[data-look=farbspiel] .scene img[data-art=map-10]{object-position:center 84%}
+[data-look=farbspiel] .scene img[data-art=map-2]{object-position:center 70%}
 [data-look=farbspiel] .duration{background:#42151bee}
 [data-look=farbspiel] .next{box-shadow:0 0 0 2px var(--red)}
 [data-look=farbspiel] .quest:not(.done) .num{background:#fffcf5;color:var(--ink)}
@@ -1020,3 +1023,9 @@ html[data-look=farbspiel]{
   .look-name strong{font-size:1.13rem}
   .look-options{gap:8px}
 }
+.move-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;background:white;padding:13px 18px;margin-bottom:16px}
+.move-banner p,.move-result{font-size:.96rem;color:var(--blue)}
+.move-banner strong{font-size:1.16rem;font-weight:900}
+.move-banner .row{gap:15px}
+.move-result:not(:empty){margin-top:13px}
+@media(max-width:440px){.move-banner{padding:10px 14px}.move-banner .btn{font-size:.95rem;min-height:42px;padding:10px 14px}}

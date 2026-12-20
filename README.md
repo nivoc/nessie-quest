@@ -1,6 +1,6 @@
 # Nessie Quest
 
-**[Das Schottland-Abenteuer spielen](https://nivoc.github.io/nessie-quest/)**
+**[Das Schottland-Abenteuer spielen](https://nessie.nivoc.workers.dev/)**
 
 Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst du Englisch für Klasse 7. Zum Start reichen drei Minuten. Du kannst jederzeit eine Pause einlegen.
 
@@ -11,28 +11,36 @@ Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst d
 
 ## Bilder und Hörspiele
 
-Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nivoc.github.io/nessie-quest/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nivoc.github.io/nessie-quest/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nivoc.github.io/nessie-quest/#farbspiel) reist du durch eine Miniaturwelt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.
+Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nessie.nivoc.workers.dev/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nessie.nivoc.workers.dev/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nessie.nivoc.workers.dev/#farbspiel) reist du durch einen Papierschnitt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.
 
-Unter [Hörspiele](https://nivoc.github.io/nessie-quest/#hoerspiel) kannst du fünf Lesegeschichten mit Geräuschen oder nur mit Stimme hören. Tippe auf den kleinen Lautsprecher neben einer Zeile, um sie nachzusprechen. In [The bell that saved the show](https://nivoc.github.io/nessie-quest/#hoerspiel-bell) schlägt die Glocke auf eins und drei. Klatsche auf zwei und vier. Nach zwei Takten setzt das aufgenommene Klatschen aus.
+Unter [Hörspiele](https://nessie.nivoc.workers.dev/#hoerspiel) kannst du fünf Lesegeschichten mit Geräuschen oder nur mit Stimme hören. Tippe auf den kleinen Lautsprecher neben einer Zeile, um sie nachzusprechen. In [The bell that saved the show](https://nessie.nivoc.workers.dev/#hoerspiel-bell) schlägt die Glocke auf eins und drei. Klatsche auf zwei und vier. Nach zwei Takten setzt das aufgenommene Klatschen aus.
 
 ## Die Papiermission
 
-In der [Fallakte zum Ausdrucken](papier/01-Nessies-Fallakte.pdf) ist der Pokal für das Shinty-Finale verschwunden. Nimm dir einen Stift und starte mit Blatt 1. Die sechs Seiten passen zu den Stationen mit dem kleinen Blattsymbol. Drucke sie auf A4 einseitig aus.
+In der [Fallakte zum Ausdrucken](https://nessie.nivoc.workers.dev/papier/01-Nessies-Fallakte.pdf) ist der Pokal für das Shinty-Finale verschwunden. Nimm dir einen Stift und starte mit Blatt 1. Die sechs Seiten passen zu den Stationen mit dem kleinen Blattsymbol. Drucke sie auf A4 einseitig aus.
 
-- Trage deine Buchstaben in der [Papiermission](https://nivoc.github.io/nessie-quest/#papier) ein. Für Tag 1 reichen die ersten drei. Der [Hörtext zu Blatt 5](https://nivoc.github.io/nessie-quest/#papier-5) lässt sich direkt abspielen. Mit dem [ganzen Code](https://nivoc.github.io/nessie-quest/#papier-code) und der Nummer kannst du eine Urkunde freischalten.
+- Trage deine Buchstaben in der [Papiermission](https://nessie.nivoc.workers.dev/#papier) ein. Für Tag 1 reichen die ersten drei. Der [Hörtext zu Blatt 5](https://nessie.nivoc.workers.dev/#papier-5) lässt sich direkt abspielen. Mit dem [ganzen Code](https://nessie.nivoc.workers.dev/#papier-code) und der Nummer kannst du eine Urkunde freischalten.
 - Wähle bei freien Texten **Auf Papier schreiben** und vergleiche deine Antwort selbst mit einem Beispiel. Der Text bleibt auf deinem Blatt.
-- Die [Tischspiele zum Drucken](papier/03-Nessies-Tischspiele.pdf) enthalten ein Brettspiel, ein Verbendomino und 65 Vokabeleinträge zum Falten. Im [Spiel](https://nivoc.github.io/nessie-quest/#papier-spiele) kannst du die Rätsel lösen und bis zu fünf Wortnummern zum Üben auswählen.
-- Die zwölf Bildkarten passen zu den Missionen. Wählt eure Lieblingsausgabe [Nordisch](papier/04-Nessies-Bildkarten.pdf) oder [Farbspiel](papier/05-Nessies-Bildkarten-Farbspiel.pdf). Die Aufgaben sind gleich. Druckt pro Tag eine Seite einseitig aus. Für Hörspiele und Mitklatschen scannt ihr den QR-Code oben rechts.
+- Die [Tischspiele zum Drucken](https://nessie.nivoc.workers.dev/papier/03-Nessies-Tischspiele.pdf) enthalten ein Brettspiel, ein Verbendomino und 65 Vokabeleinträge zum Falten. Im [Spiel](https://nessie.nivoc.workers.dev/#papier-spiele) kannst du die Rätsel lösen und bis zu fünf Wortnummern zum Üben auswählen.
+- Die zwölf Bildkarten passen zu den Missionen. Wählt eure Lieblingsausgabe [Nordisch](https://nessie.nivoc.workers.dev/papier/04-Nessies-Bildkarten.pdf) oder [Farbspiel](https://nessie.nivoc.workers.dev/papier/05-Nessies-Bildkarten-Farbspiel.pdf). Die Aufgaben sind gleich. Druckt pro Tag eine Seite einseitig aus. Für Hörspiele und Mitklatschen scannt ihr den QR-Code oben rechts.
 
 Die Offline-Datei enthält die Druckvorlagen in beiden Kartenvarianten und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
 
 Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 
-Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien kommen von GitHub Pages. Es gibt keine Benutzerkonten im Spiel.
+Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien kommen von Cloudflare. Es gibt keine Benutzerkonten im Spiel.
+
+## Wenn du schon auf GitHub gespielt hast
+
+Die [bisherige Adresse](https://nivoc.github.io/nessie-quest/) leitet zum Spiel auf Cloudflare weiter. Die Hörgeschichten und gedruckten QR-Codes funktionieren weiter. Webbrowser haben für jede der beiden Seiten einen eigenen Speicher.
+
+Wenn du deine Sterne mitnehmen möchtest, öffne [den Umzug](https://nessie.nivoc.workers.dev/#umzug) in dem Browser, in dem du gespielt hast. Wähle **Stand holen**. Ein zweites Fenster öffnet sich kurz. Vergleiche die Sterne und wähle **Laden**. Damit ersetzt du den Spielstand auf der neuen Seite. Die Kopie erfolgt im Browser und der Stand auf der alten Seite bleibt erhalten. Der Spitzname ist freiwillig und kann auf der neuen Seite neu gewählt werden.
+
+Falls das zweite Fenster gesperrt ist, kannst du [hier den bisherigen Stand sichern](https://nivoc.github.io/nessie-quest/#sicherung) und unter **Hilfe & Spielstand → Stand laden** wieder öffnen.
 
 ## Optionaler Schreibcoach
 
-Der geschützte [Schreibcoach](https://nivoc.github.io/nessie-quest/#schreibcoach) ist bis einschließlich 23. Dezember 2026 für die Familie freigeschaltet. Auf der Online-Seite kannst du in freien Schreibaufgaben einen KI-Tipp anfordern. Erst wenn du den Entwurf geprüft hast und **Tipp anfordern** drückst, übermittelt dein Browser den Text, die Aufgabennummer und den Zugangscode über HTTPS an den zugehörigen Cloudflare Worker. Für den Vorschlag verarbeitet [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/) die Aufgabe mit deinem Entwurf. Nutze erfundene Beispiele und lasse private Informationen weg.
+Der geschützte [Schreibcoach](https://nessie.nivoc.workers.dev/#schreibcoach) ist bis einschließlich 23. Dezember 2026 für die Familie freigeschaltet. Auf der Online-Seite kannst du in freien Schreibaufgaben einen KI-Tipp anfordern. Erst wenn du den Entwurf geprüft hast und **Tipp anfordern** drückst, übermittelt dein Browser den Text, die Aufgabennummer und den Zugangscode über HTTPS an den zugehörigen Cloudflare Worker. Für den Vorschlag verarbeitet [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/) die Aufgabe mit deinem Entwurf. Nutze erfundene Beispiele und lasse private Informationen weg.
 
 Die KI kann sich irren und vergibt keine Punkte. In den Proben, auf Papier und in der Offline-Datei bleibt der Coach aus. Der Selbstcheck und alle Aufgaben sind ohne Code zugänglich.
 
