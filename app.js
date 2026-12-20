@@ -8,6 +8,7 @@ function go(to,push=true){
   page=to;render(true);
 }
 function render(top=true){
+  if(!isPaperState(st.paper))st.paper=blankState().paper;
   stopAudio();
   if(page==='play'&&run()?.reviewing)page='mark';
   if((['play','mark'].includes(page)&&!run())||(page==='finish'&&!st.last)||(page==='race'&&!race)||(page==='duo'&&!duo))page='home';
@@ -49,7 +50,7 @@ function rest(){
   },500);
 }
 function help(){
-  modal('Hilfe & Spielstand','<h3>Erst einmal nur drei Minuten</h3><p>Starte auf der Seite „Abenteuer“ mit der ersten Mission. Jede Mission gibt einen Buchstaben für die Truhe. Es gibt keine gesperrten Themen. Du darfst auch mit Tag 2 anfangen.</p><p>Die Eingabetaste prüft deine Antwort. Nach einem Treffer drückst du sie noch einmal zum Weitergehen. Für eine Pause nutze das × oben links.</p><p>Über „Training“ kannst du dir eine Runde zusammenstellen und Pausen fortsetzen. Nutze das Lautsprechersymbol oben für Spieltöne. Die Hörtexte spielst du immer selbst ab.</p><div class="row space">'+btn('learn:plan','Plan für beide Tage','btn soft','flag')+btn('joke','Witzpause','btn ghost','smile')+btn('nick','Spitzname','btn ghost','pen')+'</div>'+
+  modal('Hilfe & Spielstand','<h3>Erst einmal nur drei Minuten</h3><p>Starte auf der Seite „Abenteuer“ mit der ersten Mission. Jede Mission gibt einen Buchstaben für die Truhe. Es gibt keine gesperrten Themen. Du darfst auch mit Tag 2 anfangen.</p><p>Die Eingabetaste prüft deine Antwort. Nach einem Treffer drückst du sie noch einmal zum Weitergehen. Für eine Pause nutze das × oben links.</p><p>Über „Training“ kannst du dir eine Runde zusammenstellen und Pausen fortsetzen. Nutze das Lautsprechersymbol oben für Spieltöne. Die Hörtexte spielst du immer selbst ab.</p><div class="row space">'+btn('learn:plan','Plan für beide Tage','btn soft','flag')+btn('paper','Papiermission','btn ghost','printer')+btn('joke','Witzpause','btn ghost','smile')+btn('nick','Spitzname','btn ghost','pen')+'</div>'+
     '<hr><h3>Dein Stand gehört dir</h3><p>Aufgaben, Texte und Sterne bleiben in diesem Browser, auf diesem Gerät und unter dieser Adresse. Eine andere Adresse oder die Offline-Datei hat einen eigenen Stand. Speichere für einen Wechsel deine Sicherung und lade sie dort wieder.</p><p class="muted">Die Sicherung enthält auch deine selbst geschriebenen Texte. Bewahre sie bei dir auf.</p><div class="row space">'+btn('export','Stand sichern','btn','bag')+btn('import','Stand laden','btn ghost','book')+'</div>'+
     (location.protocol!=='file:'||!MEDIA['loch.webp']?'<p class="space"><a class="link" href="./Nessie-Quest.html" download="Nessie-Quest.html">'+ic('bag')+' Offline-Datei herunterladen</a></p>':'')+
     '<hr><div class="row between">'+btn('about','Über diese Lernseite','link','info')+btn('reset','Neu anfangen','link')+'</div>');
@@ -72,6 +73,7 @@ function loadState(file){
       const data=JSON.parse(read.result);
       const n=data.state;
       if(data.nessie!==1||n.version!==1||![0,1].includes(n.day)||!Number.isSafeInteger(n.stars)||n.stars<0||!Array.isArray(n.starred)||!Array.isArray(n.solved))throw Error();
+      if(n.paper!==undefined&&!isPaperState(n.paper))throw Error();
       const allowed=new Set(Object.keys(blankState()).concat(['exam','bests','duels']));
       for(const field of Object.keys(n))if(!allowed.has(field))throw Error();
       if(!n.done||!n.runs||!Array.isArray(n.matched)||!n.starred.every(i=>Number.isInteger(i)&&vocab[i]))throw Error();
@@ -89,6 +91,7 @@ function loadState(file){
           const q=bank[r.ids[i]];
           if(!Array.isArray(a.values)||!a.values.every(x=>x===null||typeof x==='string'))throw Error();
           for(const k of ['order','left','right','pieces','found'])if(!Array.isArray(a[k])||a[k].some(i=>!Number.isInteger(i)||i<0||i>100))throw Error();
+          if((a.paper!==undefined&&(typeof a.paper!=='boolean'||q.kind!=='own'))||(a.wrote!==undefined&&typeof a.wrote!=='boolean'))throw Error();
           if(a.choice!==undefined){
             if(!Number.isSafeInteger(a.choice)||a.choice<0)throw Error();
             if(q.kind==='editor'&&!q.tokens[a.choice])throw Error();
@@ -166,6 +169,15 @@ function act(command){
     case 'hit':return hit(i);
     case 'buoy':return buoy();
     case 'quitGame':return modal('Runde beenden?','<p>Diese Spielrunde endet hier. Deine bisherigen Sterne und abgeschlossenen Missionen bleiben erhalten.</p><div class="row space">'+btn('close','Weiterspielen','btn')+btn('nav:train','Runde beenden','link')+'</div>');
+    case 'paper':return arg===undefined&&st.paper.open?casePrize():openCase(arg===undefined?nextSheet():i);
+    case 'paperCheck':return checkSheet(i);
+    case 'paperHint':$('#case-hint').textContent=paperStops[i][3];return;
+    case 'paperCode':return caseCode();
+    case 'paperUnlock':return unlockCase();
+    case 'paperCup':return casePrize();
+    case 'paperGames':return paperGames();
+    case 'dogTry':return checkDog(i);
+    case 'paperWords':return paperRound();
     case 'code':return startCode(i);
     case 'letter':if(!codeParts.includes(i)){codeParts.push(i);ping('note');codeModal();}return;
     case 'unletter':codeParts.splice(i,1);codeModal();return;
@@ -187,6 +199,7 @@ document.addEventListener('input',e=>{
     if($('#words'))$('#words').textContent=wordMeter(question(),attempt());
     e.target.closest('label')?.classList.remove('correct','wrong');
   }
+  if(e.target.id==='paper-ready'&&page==='play'&&attempt()?.paper){attempt().wrote=e.target.checked;save();}
   if(e.target.id==='search'){searchTerm=e.target.value;$('#entries').innerHTML=dictionary();}
   if(e.target.hasAttribute('data-tick')){
     const a=page==='mark'?run().answers[Number(e.target.dataset.exam)]:attempt();
@@ -226,4 +239,4 @@ addEventListener('storage',e=>{
     if(page!=='duo'&&page!=='race')render(false);
   }catch{}
 });
-save();render(true);
+save();render(true);paperLink();

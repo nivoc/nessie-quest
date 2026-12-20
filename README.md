@@ -4,10 +4,20 @@
 
 Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst du Englisch für Klasse 7. Zum Start reichen drei Minuten. Du kannst jederzeit eine Pause einlegen.
 
-- 65 Vokabeleinträge, 72 unregelmäßige Verben und fünf Hörgeschichten mit britischen Stimmen
+- 65 Vokabeleinträge, 72 unregelmäßige Verben und sechs Hörtexte mit britischen Stimmen
 - Present Perfect, Present Perfect Progressive, since und for sowie das Passiv in drei Zeiten
 - Lesen mit Textbelegen, Mediation, Chat und Reiseblog mit Selbstcheck
 - Seerennen, Fehlerpost, Familienquiz und zwei Proben
+
+## Die Papiermission
+
+In der [Fallakte zum Ausdrucken](papier/01-Nessies-Fallakte.pdf) ist der Pokal für das Shinty-Finale verschwunden. Nimm dir einen Stift und starte mit Blatt 1. Die sechs Seiten passen zu den Stationen mit dem kleinen Blattsymbol. Drucke sie auf A4 einseitig aus.
+
+- Trage deine Buchstaben in der [Papiermission](https://nivoc.github.io/nessie-quest/#papier) ein. Für Tag 1 reichen die ersten drei. Der [Hörtext zu Blatt 5](https://nivoc.github.io/nessie-quest/#papier-5) lässt sich direkt abspielen. Mit dem [ganzen Code](https://nivoc.github.io/nessie-quest/#papier-code) und der Nummer kannst du eine Urkunde freischalten.
+- Wähle bei freien Texten **Auf Papier schreiben** und vergleiche deine Antwort selbst mit einem Beispiel. Der Text bleibt auf deinem Blatt.
+- Die [Tischspiele zum Drucken](papier/03-Nessies-Tischspiele.pdf) enthalten ein Brettspiel, ein Verbendomino und 65 Vokabeleinträge zum Falten. Im [Spiel](https://nivoc.github.io/nessie-quest/#papier-spiele) kannst du die Rätsel lösen und bis zu fünf Wortnummern zum Üben auswählen.
+
+Die Offline-Datei enthält beide Druckvorlagen und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
 
 Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 

@@ -25,13 +25,13 @@ function today(){
   let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 }
 function blankState(){
-  return {version:1,day:0,date:today(),stars:0,done:{},solved:[false,false],stats:{},weak:{},runs:{},sound:true,starred:[],last:null,book:{},jokes:0,streak:0,reviewCount:0,matched:[],coach:false};
+  return {version:1,day:0,date:today(),stars:0,done:{},solved:[false,false],stats:{},weak:{},runs:{},sound:true,starred:[],last:null,book:{},jokes:0,streak:0,reviewCount:0,matched:[],coach:false,paper:{clues:0,open:false,extras:0}};
 }
 let st=blankState(),permanent=true;
 try{
   const loaded=JSON.parse(localStorage.getItem(storageKey)||'null');
   if(loaded?.version===1)Object.assign(st,loaded);
-  if(st.date<today() && Object.keys(st.done).length)st.day=1;
+  if(st.date<today() && (Object.keys(st.done).length||(st.paper?.clues&7)===7))st.day=1;
   st.date=today();
 }catch{permanent=false;}
 function save(){
@@ -146,6 +146,7 @@ function greeting(d){
   return '<h1 class="'+(nickname.length>7?'longname':'')+'">'+(d?'Hi again,':'Let’s go,')+
     ' '+btn('nick',name+'!'+ic('pen',17),'namebutton','','title="Spitzname ändern" aria-label="'+name+'! Spitzname ändern"')+'</h1>';
 }
+const paperName=()=>nickname||'team';
 function home(){
   const d=st.day,n=dayCount(d),i=nextMission(d),m=missions[i];
   const action=m?'mission:'+i:st.solved[d]?(d===0?'day:1':'nav:treasure'):'code:'+d;
@@ -153,10 +154,10 @@ function home(){
   const sub=!m?'Du hast alle sechs Buchstaben gesammelt. '+(st.solved[d]?'Zeit für deine Belohnung!':'Löse das Rätsel an der Truhe.'):d?'Am See wartet ein neuer Freund. Finde das zweite Codewort für die Schatztruhe!':n?'Jede Mission verrät dir einen Buchstaben für Nessies Schatztruhe.':'Nessie hat einen goldenen Schlüssel gefunden. Hilf ihr, die Schatztruhe zu öffnen!';
   const cards=missions.slice(d*6,d*6+6).map(item=>{
     const j=item.i,done=st.done[j],run=st.runs['m'+j],now=j===i;
-    return '<button type="button" class="quest'+(now?' next':'')+(done?' done':'')+'" data-do="mission:'+j+'"><span class="scene">'+pic('map-'+j)+
+    return '<div class="journey-stop"><button type="button" class="quest'+(now?' next':'')+(done?' done':'')+'" data-do="mission:'+j+'"><span class="scene">'+pic('map-'+j)+
       '<span class="num">'+(done?ic('check',22):j%6+1)+'</span>'+
       '<span class="duration">'+ic('timer',15)+item.min+' Min.</span></span><span class="cardbody"><span><strong>'+esc(item.title)+'</strong><span class="topic">'+esc(item.topic)+'</span></span><span class="circle">'+ic(done?'retry':'play',19)+'</span></span>'+
-      (run?bar(run.pos,run.ids.length):'')+'</button>';
+      (run?bar(run.pos,run.ids.length):'')+'</button>'+paperRibbon(j)+'</div>';
   }).join('');
   return '<main class="wrap home"><section class="hero">'+
     '<div class="sky">'+pic('loch','heroart','Nessie mit goldenem Schlüssel vor einer Burg am Loch Ness')+
@@ -164,7 +165,7 @@ function home(){
     '<div class="intro"><span class="kicker"><i class="scotflag"></i>ENGLISCH · UNIT 2</span>'+
     greeting(d)+'<p>'+sub+'</p><div class="herorow">'+btn(action,label,'btn gold','play')+
     (m?mini('timer',m.min+' Min.'):'')+'</div></div></section>'+
-    '<div class="sectionhead"><div class="heading"><h2>Deine Missionen</h2><span class="fraction">'+n+' / 6</span></div><div class="switch" aria-label="Lerntag">'+[0,1].map(j=>btn('day:'+j,'Tag '+(j+1),'choice',j?'flag':'sun','aria-pressed="'+(j===d)+'"')).join('')+'</div></div>'+
+    paperBanner()+'<div class="sectionhead"><div class="heading"><h2>Deine Missionen</h2><span class="fraction">'+n+' / 6</span></div><div class="switch" aria-label="Lerntag">'+[0,1].map(j=>btn('day:'+j,'Tag '+(j+1),'choice',j?'flag':'sun','aria-pressed="'+(j===d)+'"')).join('')+'</div></div>'+
     '<section class="quests" aria-label="Missionen an Tag '+(d+1)+'">'+cards+'</section>'+
     '<div class="barbox"><div><h3>'+ic('key')+' Dein Codewort</h3><span>'+(n===6?'Sechs Buchstaben gefunden!':'Für jede Mission gibt’s einen Buchstaben.')+'</span></div><div class="letters">'+letters(d)+'</div>'+btn('code:'+d,st.solved[d]?'Ansehen':n===6?'Knacken':'Zur Truhe','btn soft',n===6?'key':'lock')+'</div>'+
     wordTrack()+'<h2 class="asidehead">Lust auf eine Extrarunde?</h2><div class="shortcuts">'+shortcuts()+'</div></main>';

@@ -77,6 +77,7 @@ function verdict(q,a){
   return q.answers.every((choices,i)=>isRight(q,a.values[i],choices,i));
 }
 function inputText(q,a){
+  if(q.kind==='own'&&a.paper)return a.wrote?'Auf Papier geschrieben.':'';
   if(q.kind==='editor')return a.choice===undefined?'':q.tokens[a.choice].replace(/[.?!,]$/,'')+' → '+(a.values[0]||'…');
   if(q.kind==='pick')return q.choices[a.choice]||'';
   if(q.kind==='evidence')return a.choice?'Zeile '+a.choice:'';
@@ -106,7 +107,7 @@ function progress(id,a){
     }
   }else if(a.result!=='skip')st.weak[id]=Date.now();
   if(a.result!=='skip')st.stars++;
-  if(q.kind==='own'&&inputText(q,a).trim())st.book[id]={text:inputText(q,a),time:entry.last};
+  if(q.kind==='own'&&!a.paper&&inputText(q,a).trim())st.book[id]={text:inputText(q,a),time:entry.last};
   if(q.kind==='match')st.matched=[...new Set([...st.matched,...a.found])];
   st.stats[id]=entry;save();
 }
@@ -157,6 +158,7 @@ function evaluateTask(reveal=false){
   if(a.result||a.comparing)return;
   recordInputs();
   if(!reveal&&empty(q,a)){
+    if(q.kind==='own'&&a.paper){toast('Setze das Häkchen, sobald dein Text auf dem Blatt steht.');$('#paper-ready')?.focus();return;}
     toast(({editor:a.choice===undefined?'Tippe erst das falsche Wort an.':'Schreibe die Verbesserung ins Feld.',match:'Finde alle Paare.',pick:'Wähle erst eine Antwort.',evidence:'Wähle oben eine Zeile als Beleg.',build:'Setze erst alle Bausteine ein.'})[q.kind]||'Schreib erst etwas in jedes Feld.');return;
   }
   if(r.exam){a.sealed=true;save();nextStep();return;}
@@ -182,7 +184,7 @@ function iveDoneIt(ok){
 function selfCheck(ok){
   const a=attempt(),q=question();
   if(!a.comparing||a.result)return;
-  if(!inputText(q,a).trim()&&ok){toast('Schreib zuerst deinen eigenen Versuch.');return;}
+  if(!inputText(q,a).trim()&&ok){toast(a.paper?'Gehe auf „Überarbeiten“ und bestätige deinen fertigen Text.':'Schreib zuerst deinen eigenen Versuch.');return;}
   a.self=ok;
   a.result=ok?(a.helped?'help':'self'):'miss';
   a.comparing=false;progress(q.id,a);iveDoneIt(ok);showTask(true);
@@ -321,8 +323,10 @@ function compose(q,a){
     const ph=chat?(i%2?'Deine Antwort …':'Sams Nachricht …'):q.goal==='german'?'Schreib hier deine Nachricht …':short?'Deine Antwort auf Englisch …':'Write your text here …';
     return '<label class="'+(chat?'bubble who'+i%2:'writefield')+'">'+(chat?'<b>'+label+'</b>':'')+'<textarea lang="'+(q.goal==='german'?'de':'en')+'" aria-label="'+esc(label)+(chat?' '+(i+1):'')+'" data-field="'+i+'" rows="'+(chat?2:short?3:q.goal==='blog'?10:6)+'" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="'+esc(ph)+'" '+(readonly?'readonly':'')+'>'+esc(a.values[i])+'</textarea></label>';
   }).join('');
-  return (q.sourceText?'<details open class="source"><summary>Die Geschichte ein- oder ausblenden</summary><p lang="en">'+esc(q.sourceText)+'</p></details>':'')+
-    (q.facts?'<div class="facts">'+ic('pin',17)+esc(q.facts)+'</div>':'')+
+  const intro=(q.sourceText?'<details open class="source"><summary>Die Geschichte ein- oder ausblenden</summary><p lang="en">'+esc(q.sourceText)+'</p></details>':'')+
+    (q.facts?'<div class="facts">'+ic('pin',17)+esc(q.facts)+'</div>':'');
+  if(a.paper)return intro+handwriting(q,a,readonly);
+  return intro+(readonly?'':btn('writePaper','Auf Papier schreiben','textbtn pen-choice','pen'))+
     '<div class="'+(chat?'phone':'writing')+'">'+inputs+'</div><div class="row between writemeta"><span id="words">'+wordMeter(q,a)+'</span>'+
     (st.book[q.id]&&!readonly&&!run().exam?btn('previous','Letzter Text','textbtn','book'):'<small>'+(run().exam?'Vergleich am Ende':'Mit Selbstcheck')+'</small>')+'</div>';
 }
@@ -387,9 +391,9 @@ function coachNotes(q,text,values=[]){
 function comparison(q,a,examIndex){
   const exam=Number.isInteger(examIndex);
   const text=inputText(q,a);
-  const help=coachNotes(q,text,a.values);
+  const help=a.paper?[]:coachNotes(q,text,a.values);
   return '<div class="compare" id="'+(exam?'compare'+examIndex:'compare')+'">'+
-    '<div class="row"><h3>Dein Selbstcheck</h3>'+ic('pen',19)+'</div><p class="muted">Vergleiche Inhalt und Form. Andere Formulierungen sind möglich.</p>'+
+    '<div class="row"><h3>Dein Selbstcheck</h3>'+ic('pen',19)+'</div><p class="muted">'+(a.paper?'Leg dein Blatt neben das Beispiel. Lies deinen Text laut und prüfe die Punkte unten.':'Vergleiche Inhalt und Form. Andere Formulierungen sind möglich.')+'</p>'+
     (help.length?'<div class="tip"><b>Schau hier noch einmal hin</b><ul>'+help.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></div>':'')+
     '<div class="example"><b>Eine mögliche Lösung</b><p lang="'+(q.goal==='german'?'de':'en')+'">'+esc(q.model)+'</p></div>'+
     '<div class="checks">'+q.checks.map((s,i)=>'<label><input type="checkbox" data-tick="'+i+'" '+(a.ticks?.[i]?'checked':'')+' '+(exam?'data-exam="'+examIndex+'"':'')+'><span>'+esc(s)+'</span></label>').join('')+'</div>'+
@@ -401,7 +405,7 @@ function feedback(q,a){
   let heading=ok?(self?'Verglichen und geschafft!':learned?'Jetzt stimmt’s!':['Genau richtig!','Nice work!','Das sitzt!','Brilliant!'][run().pos%4]):self?'Zum Weiterüben gemerkt':'Schau dir die Lösung an';
   const punctuation=q.sentence&&ok&&(!/[.!?]$/.test(a.values[0]?.trim())||/^[a-z]/.test(a.values[0]?.trim()))?' Denk beim Schreiben noch an den großen Satzanfang und den Punkt.':'';
   return '<div id="feedback" aria-live="polite" class="feedback '+(ok?'win':'study')+'">'+ness(ok?2:4,'tiny')+'<div><h3>'+heading+'</h3>'+
-    (self?'<p>'+esc(a.result==='self'?'Dein Text liegt jetzt im Lernheft.':learned?'Dein Text liegt im Lernheft. Für einen Versuch ohne Hilfe ist die Aufgabe vorgemerkt.':'Die Aufgabe kommt in deine Wiederholung.')+'</p>':
+    (self?'<p>'+esc(a.paper?(a.result==='self'?'Dein Text auf Papier zählt für diese Runde. Gut aufheben!':'Diese Aufgabe ist zum Wiederholen vorgemerkt.'):a.result==='self'?'Dein Text liegt jetzt im Lernheft.':learned?'Dein Text liegt im Lernheft. Für einen Versuch ohne Hilfe ist die Aufgabe vorgemerkt.':'Die Aufgabe kommt in deine Wiederholung.')+'</p>':
     '<div class="solution"><b>'+esc(solution(q))+'</b>'+(q.sound?audioBtn(q.sound,'Lösung anhören'):'')+'</div>'+
     (solution(q)!==q.why||punctuation?'<p>'+esc((solution(q)===q.why?'':q.why)+punctuation)+'</p>':'')+
     (learned||a.result==='miss'?'<small>Für später vorgemerkt. Beim nächsten Mal probierst du es ohne Hilfe.</small>':''))+'</div></div>';
@@ -452,7 +456,7 @@ function finishPage(){
     (own?'<div><strong>'+own+'</strong><span>Selbstcheck'+(own===1?'':'s')+'</span></div>':'')+
     '<div><strong>'+review.length+'</strong><span>zum Üben</span></div></div>'+
     (review.length?'<p class="muted">Diese Aufgaben bleiben für dich vorgemerkt. Du kannst sie gleich oder später noch einmal üben.</p>':'')+
-    '<div class="row center">'+(review.length?btn('again','Kniffliges wiederholen','btn soft','retry'):'')+more+next+'</div>'+extra+
+    (m?paperInvite(mi):'')+'<div class="row center">'+(review.length?btn('again','Kniffliges wiederholen','btn soft','retry'):'')+more+next+'</div>'+extra+
     (m||r.from==='train'?'<div class="row center space">'+btn('nav:home','Zur Übersicht','link','map')+btn('rest','Kleine Pause','link','coffee')+'</div>':'')+'</section>'+
     '<details class="surface recap"><summary>Deine Antworten ansehen</summary>'+recap(r)+'</details></main>';
 }
@@ -497,13 +501,14 @@ function playClick(cmd,arg,z){
   }
   if(a.result)return;
   recordInputs();
+  if(cmd==='writePaper'&&q.kind==='own'&&!a.comparing){a.paper=!a.paper;a.wrote=false;save();showTask();return;}
   if(cmd==='submit'){evaluateTask();return;}
   if(cmd==='reveal'){evaluateTask(true);return;}
   if(cmd==='self'){selfCheck(arg==='1');return;}
   if(cmd==='backTask'){r.pos=Math.max(0,r.pos-1);save();render(true);return;}
   if(cmd==='pair'){choosePair(arg,Number(z));return;}
   if(cmd==='hint'){a.hint=true;a.helped=true;ping('note');}
-  else if(cmd==='revise'){a.comparing=false;delete a.ticks;}
+  else if(cmd==='revise'){a.comparing=false;delete a.ticks;if(a.paper)a.wrote=false;}
   else if(cmd==='choose'){
     a.choice=Number(arg);ping('note');
   }else if(cmd==='put'){
