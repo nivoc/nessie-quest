@@ -11,7 +11,7 @@ Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst d
 
 ## Bilder und Hörspiele
 
-Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nessie.nivoc.workers.dev/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nessie.nivoc.workers.dev/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nessie.nivoc.workers.dev/#farbspiel) reist du durch einen Papierschnitt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.
+Beim ersten Besuch startet Nessie in der nordischen Ausgabe. Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nessie.nivoc.workers.dev/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nessie.nivoc.workers.dev/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nessie.nivoc.workers.dev/#farbspiel) reist du durch einen Papierschnitt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.
 
 Unter [Hörspiele](https://nessie.nivoc.workers.dev/#hoerspiel) kannst du fünf Lesegeschichten mit Geräuschen oder nur mit Stimme hören. Tippe auf den kleinen Lautsprecher neben einer Zeile, um sie nachzusprechen. In [The bell that saved the show](https://nessie.nivoc.workers.dev/#hoerspiel-bell) schlägt die Glocke auf eins und drei. Klatsche auf zwei und vier. Nach zwei Takten setzt das aufgenommene Klatschen aus.
 
@@ -26,7 +26,7 @@ In der [Fallakte zum Ausdrucken](https://nessie.nivoc.workers.dev/papier/01-Ness
 
 Die Offline-Datei enthält die Druckvorlagen in beiden Kartenvarianten und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
 
-Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
+Klick auf „Team!“ für einen freiwilligen Spitznamen. Dein Spielstand liegt nur in diesem Browser. Es gibt keine Datenbank und keinen automatischen Abgleich zwischen Geräten. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 
 Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien kommen von Cloudflare. Es gibt keine Benutzerkonten im Spiel.
 

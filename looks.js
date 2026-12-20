@@ -6,8 +6,9 @@ const artThemes=[
   {id:'farbspiel',name:'Farbspiel',path:'farbspiel/',paper:'#fffbf1',text:'Papierschnitt in Rot, Rosa und Gelb'}
 ];
 const findArt=id=>artThemes.find(t=>t.id===id);
-let artMode='original';
-try{artMode=findArt(localStorage.getItem(lookKey))?.id||'original';}catch{}
+const defaultLook='nord';
+let artMode=defaultLook;
+try{artMode=findArt(localStorage.getItem(lookKey))?.id||defaultLook;}catch{}
 const artFile=(name,look=artMode)=>asset(findArt(look).path+name+'.webp');
 function setLook(look,remember=true){
   const theme=findArt(look);
