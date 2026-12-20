@@ -23,7 +23,9 @@ In der [Fallakte zum Ausdrucken](papier/01-Nessies-Fallakte.pdf) ist der Pokal f
 - Wähle bei freien Texten **Auf Papier schreiben** und vergleiche deine Antwort selbst mit einem Beispiel. Der Text bleibt auf deinem Blatt.
 - Die [Tischspiele zum Drucken](papier/03-Nessies-Tischspiele.pdf) enthalten ein Brettspiel, ein Verbendomino und 65 Vokabeleinträge zum Falten. Im [Spiel](https://nivoc.github.io/nessie-quest/#papier-spiele) kannst du die Rätsel lösen und bis zu fünf Wortnummern zum Üben auswählen.
 
-Die Offline-Datei enthält beide Druckvorlagen und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
+- Die [zwölf Bildkarten](papier/04-Nessies-Bildkarten.pdf) passen zu den zwölf Missionen. Druckt pro Tag eine Seite einseitig aus. Für Hörspiele und Mitklatschen scannt ihr den QR-Code oben rechts.
+
+Die Offline-Datei enthält die drei Druckvorlagen und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
 
 Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 

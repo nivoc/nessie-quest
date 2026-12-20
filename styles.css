@@ -949,3 +949,16 @@ html[data-look=nord]{--ink:#153943;--blue:#234d55;--muted:#49656a;--teal:#086f6e
 .coach-message:not(:empty){font-size:.95rem;background:#fff5d5;color:#714113;padding:9px 12px;border-radius:10px;margin-top:13px}
 @media(max-width:420px){.coach-start .pagepal{display:none}.coach-note{padding:10px 11px}.coach-actions{gap:5px}.coach-actions .textbtn{font-size:.78rem}.coach-request{padding:7px 9px;font-size:.86rem}.coach-actions .textbtn svg{display:none}}
 @media print{.coach-area,.coach-invite{display:none}}
+
+.picture-cards{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0 0;margin-top:16px;border-top:1px solid var(--line);line-height:1.35}
+.picture-cards strong,.picture-cards small{display:block}
+.picture-cards small{font-size:.9rem;color:var(--muted);margin-top:4px}
+.picture-cards .sheet-pdf{font-size:.95rem;flex:none;min-height:43px;padding:11px 15px}
+.paper-dialog .picture-cards{padding:10px 0 14px;margin-top:10px}
+@media(max-width:565px){
+  .picture-cards{flex-wrap:wrap;gap:8px;margin-top:13px;padding-top:12px}
+  .picture-cards small{font-size:.85rem}
+  .picture-cards .sheet-pdf{width:100%;max-width:none;font-size:.95rem}
+  .picture-cards .sheet-pdf svg{display:inline}
+}
+@media print{.picture-cards{display:none}}

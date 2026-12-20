@@ -9,7 +9,7 @@ const paperStops=[
   [9,'Das letzte Versteck','Im Gitarrenkoffer liegt ein nasser Stofffetzen. Welches Kleidungsstück könnte es sein? Löse 6A. Danach entscheidest du zwischen Chat und Reisetipp.','Welches englische Wort für Regenmantel steht in Zeile 5 von Blatt 4?','Alle Spuren zählen. Sprich den Fundort auf Englisch aus und öffne mit der Zahl aus 5B das Versteck.']
 ];
 const caseWord='LOCKER';
-const paperFiles=['01-Nessies-Fallakte.pdf','03-Nessies-Tischspiele.pdf'];
+const paperFiles=['01-Nessies-Fallakte.pdf','03-Nessies-Tischspiele.pdf','04-Nessies-Bildkarten.pdf'];
 function isPaperState(p){
   return p && Number.isInteger(p.clues)&&p.clues>=0&&p.clues<=63&&Number.isInteger(p.extras)&&p.extras>=0&&p.extras<=3&&
     typeof p.open==='boolean'&&(!p.open||p.clues===63);
@@ -55,7 +55,7 @@ function paperPDF(i){
     }
     href=offlinePapers.get(key);
   }
-  return '<a class="btn soft sheet-pdf" href="'+href+'" download="'+file+'">'+ic('printer')+(i?'Tischspiele':'Fallakte')+' (PDF)</a>';
+  return '<a class="btn soft sheet-pdf" href="'+href+'" download="'+file+'">'+ic('printer')+['Fallakte','Tischspiele','Bildkarten'][i]+' (PDF)</a>';
 }
 function caseTabs(cur){
   return '<div class="case-tabs" role="group" aria-label="Blatt wählen">'+paperStops.map((s,i)=>
@@ -199,6 +199,7 @@ function paperGames(){
     '<p>Gib bis zu fünf Nummern von den Faltblättern ein. Du übst genau diese Wörter und findest sie danach im Lernheft unter „Gemerkte“.</p>'+
     '<div class="puzzle-input"><input id="paper-words" aria-label="Nummern der Wörter von 1 bis 65" placeholder="z. B. 4, 17, 56" autocomplete="off" maxlength="40" data-case-enter="paperWords">'+
     btn('paperWords','Wörter üben','btn','heart')+'</div><p class="case-hint" id="word-hint" role="status"></p></article>'+
+    pictureCards()+
     '<div class="case-flex">'+btn('paper','Zur Fallakte','link','pen')+(st.paper.open?btn('paperCup','Meine Urkunde','link','trophy'):'')+btn('close','Zurück ins Spiel','link','map')+'</div>');
 }
 function checkDog(i){

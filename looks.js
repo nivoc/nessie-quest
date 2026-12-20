@@ -22,6 +22,9 @@ function artLink(){
 if(!artLink())setLook(artMode,false);
 addEventListener('hashchange',artLink);
 
+function pictureCards(){
+  return '<div class="picture-cards"><span><strong>12 Bildkarten zum Ausschneiden</strong><small>Pro Lerntag eine A4-Seite mit sechs Spielen und einer Hörgeschichte per QR-Code.</small></span>'+paperPDF(2)+'</div>';
+}
 function showLooks(){
   const option=(look,name,blurb)=>{
     const preview=key=>'<img alt="" src="'+artFile(key,look)+'" draggable="false">';
@@ -33,7 +36,7 @@ function showLooks(){
   modal('Nessies Bilderwelten','<div class="look-options">'+
     option('original','Original','Leuchtende Farben und ein Hauch Magie')+
     option('nord','Nordisch','Klare Formen, Papier und Druckfarbe')+
-    '</div><p class="look-note">'+ic('shield',17)+'<span>Du kannst jederzeit wechseln. Deine Sterne und Aufgaben bleiben erhalten.</span></p>',true);
+    '</div><p class="look-note">'+ic('shield',17)+'<span>Du kannst jederzeit wechseln. Deine Sterne und Aufgaben bleiben erhalten.</span></p>'+pictureCards(),true);
 }
 function chooseLook(look){
   dialog.close();
