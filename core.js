@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll
 const root=$('#shell'), dialog=$('#dialog');
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const asset=p=>MEDIA[p]||'assets/'+p;
-const pic=(name,cls='',alt='')=>'<img class="'+cls+'" src="'+asset(name+'.webp')+'" alt="'+esc(alt)+'" draggable="false">';
+const pic=(name,cls='',alt='')=>'<img class="'+cls+'" data-art="'+name+'" src="'+artFile(name)+'" alt="'+esc(alt)+'" draggable="false">';
 const ness=(i,cls='helper')=>pic('n-'+i,cls);
 function shuffle(items){
   const copy=items.slice();
@@ -90,7 +90,13 @@ function modal(title,html,wide=false){
   if(!dialog.open)dialog.showModal();
   dialog.scrollTop=0;
 }
-dialog.addEventListener('close',()=>{clearInterval(breakTimer);document.body.classList.remove('modal-print');});
+dialog.addEventListener('close',()=>{
+  clearInterval(breakTimer);document.body.classList.remove('modal-print');
+  if(!dialog.open&&dialog.querySelector('.storybox,.listen-list,.look-options')){
+    dialog.querySelectorAll('audio').forEach(el=>el.pause());
+    dialog.replaceChildren();
+  }
+});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 function percent(n,all){return Math.min(100,Math.round(100*n/Math.max(1,all)));}
 function bar(n,all,label='Fortschritt'){return '<div class="bar" role="progressbar" aria-label="'+esc(label)+'" aria-valuenow="'+n+'" aria-valuemax="'+all+'" aria-valuemin="0"><i style="width:'+percent(n,all)+'%"></i></div>';}
@@ -109,11 +115,12 @@ function nav(){
   return '<header><div class="wrap top">'+btn('nav:home',ness(0,'logo')+'<span>Nessie <em>Quest</em></span>','brand')+
     '<nav aria-label="Hauptmenü">'+tabs.map(([v,i,t])=>btn('nav:'+v,'<span>'+t+'</span>','navbtn',i,v===page?'aria-current="page"':'')).join('')+'</nav><div class="tools">'+
     btn('nav:treasure',String(st.stars),'counter','star','aria-label="'+st.stars+' Sterne, zur Sammlung"')+
+    btn('art','<span>Bilder</span>','iconbtn artbutton','art','aria-label="Bilder wechseln" title="Bilder wechseln"')+
     iconBtn('sfx',st.sound?'sound':'muted',st.sound?'Spieltöne aus':'Spieltöne an','iconbtn sound')+
     iconBtn('help','help','Hilfe und Spielstand','iconbtn tophelp')+'</div></div></header>';
 }
 function footer(){
-  return '<footer class="wrap">'+mini('shield',permanent?'Dein Spielstand bleibt in diesem Browser.':'Dein Browser speichert nur für diese Sitzung.')+'<div>'+btn('help','Hilfe & Spielstand','link')+btn('about','Über Nessie Quest','link')+'</div></footer>';
+  return '<footer class="wrap">'+mini('shield',permanent?'Dein Spielstand bleibt in diesem Browser.':'Dein Browser speichert nur für diese Sitzung.')+'<div>'+btn('art','Bilder wechseln','link')+btn('help','Hilfe & Spielstand','link')+btn('about','Über Nessie Quest','link')+'</div></footer>';
 }
 // Optionaler Spitzname. Bleibt auf diesem Gerät und steht in keiner Sicherung.
 const nickKey=storageKey+'.nickname';
@@ -168,7 +175,7 @@ function home(){
     paperBanner()+'<div class="sectionhead"><div class="heading"><h2>Deine Missionen</h2><span class="fraction">'+n+' / 6</span></div><div class="switch" aria-label="Lerntag">'+[0,1].map(j=>btn('day:'+j,'Tag '+(j+1),'choice',j?'flag':'sun','aria-pressed="'+(j===d)+'"')).join('')+'</div></div>'+
     '<section class="quests" aria-label="Missionen an Tag '+(d+1)+'">'+cards+'</section>'+
     '<div class="barbox"><div><h3>'+ic('key')+' Dein Codewort</h3><span>'+(n===6?'Sechs Buchstaben gefunden!':'Für jede Mission gibt’s einen Buchstaben.')+'</span></div><div class="letters">'+letters(d)+'</div>'+btn('code:'+d,st.solved[d]?'Ansehen':n===6?'Knacken':'Zur Truhe','btn soft',n===6?'key':'lock')+'</div>'+
-    wordTrack()+'<h2 class="asidehead">Lust auf eine Extrarunde?</h2><div class="shortcuts">'+shortcuts()+'</div></main>';
+    wordTrack()+'<div class="asidehead listen-head"><h2>Lust auf eine Extrarunde?</h2>'+btn('radio','Hörspiele','btn soft','phones')+'</div><div class="shortcuts">'+shortcuts()+'</div></main>';
 }
 function letters(d){return [...(st.solved[d]?['CASTLE','FRIEND'][d]:codeLetters[d])].map((x,i)=>'<span class="tile '+(st.done[6*d+i]?'earned':'')+'">'+(st.done[6*d+i]?x:'?')+'</span>').join('');}
 function tile(action,icon,title,sub,cls=''){

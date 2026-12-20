@@ -56,7 +56,8 @@ function help(){
     '<hr><div class="row between">'+btn('about','Über diese Lernseite','link','info')+btn('reset','Neu anfangen','link')+'</div>');
 }
 function about(){
-  modal('Über Nessie Quest','<p>Englisch Klasse 7. Dieses unabhängige Lernspiel passt zu Green Line 2, Unit 2 (S. 36–43, 166–170 und 190–193).</p><p>Die Hörtexte und Aufgaben sind neue Übungen. Der Dinner-Text greift Hollys Geschichte auf. Die Legendenerzählungen über Annie und Bobby sind frei nacherzählt. Wortzahlen, Dauer und Verb-Auswahl sind Übungsvorschläge. Freie Antworten vergleichst du selbst. Es gibt keine Notenprognose.</p><p>Die Online-Version lädt ihre Dateien von GitHub Pages. Lernstand, Spitzname und eigene Texte bleiben im jeweiligen Browser. Die Seite verschickt deine Eingaben nicht. In der Offline-Datei sind alle Medien enthalten.</p>'+
+  modal('Über Nessie Quest','<p>Englisch Klasse 7. Dieses unabhängige Lernspiel passt zu Green Line 2, Unit 2 (S. 36–43, 166–170 und 190–193).</p><p>Die Hörtexte und Aufgaben sind neue Übungen. Der Dinner-Text greift Hollys Geschichte auf. Die Legendenerzählungen über Annie und Bobby sind frei nacherzählt. Wortzahlen, Dauer und Verb-Auswahl sind Übungsvorschläge. Freie Antworten vergleichst du selbst. Es gibt keine Notenprognose.</p><p>Die Online-Version lädt ihre Dateien von GitHub Pages. Dein Spielstand bleibt im Browser. In der Offline-Datei sind alle Medien enthalten, sie schickt keine Eingaben ins Netz.</p>'+
+    (writingCoach.available()?'<p><b>Freiwilliger Schreibcoach</b><br>'+esc(writingCoach.info)+' Der Zugangscode wird für die Freigabe übermittelt. KI kann sich irren. Die Vorschläge beeinflussen keine Sterne. Modell bei Cloudflare · gpt-oss-120b.</p>':'')+
     '<details><summary>Illustrationen und Ton</summary><p>Illustrationen für Nessie Quest mit OpenAI ImageGen. Die englischen Aufnahmen wurden lokal mit Piper erstellt. Stimmen „Cori“ (britisches Englisch, Trainingsmaterial von LibriVox) und „Alba“ (britisches Englisch, University of Edinburgh, Datensatz CC BY 4.0, datashare.ed.ac.uk/handle/10283/3270). Die englischen Sätze sind synthetisch gesprochen. Bei einzelnen Wörtern kann die Aussprache leicht abweichen.</p></details>'+
     ['fredoka','nunito'].map(font=>'<details><summary>Schriftlizenz · '+font[0].toUpperCase()+font.slice(1)+'</summary><p class="license">'+esc(MEDIA[font+'-LICENSE.txt'])+'</p></details>').join(''));
 }
@@ -118,6 +119,18 @@ function toggleHeart(n){
 function act(command){
   const [cmd,arg,z]=command.split(':'),i=Number(arg);
   switch(cmd){
+    case 'radio':return radioMenu();
+    case 'listen':return openEpisode(arg);
+    case 'listenTask':return practise(episodes[arg][0]);
+    case 'ask':return askAudio(arg);
+    case 'listenPlay':case 'row':case 'tempo':case 'mix':case 'beat':return useRadio(cmd,arg);
+    case 'coachMenu':return writingCoach.menu();
+    case 'coachRequest':return writingCoach.prepare();
+    case 'coachSend':return writingCoach.send();
+    case 'coachEdit':return writingCoach.focusAnswer();
+    case 'coachForget':return writingCoach.forget();
+    case 'art':return showLooks();
+    case 'look':return chooseLook(arg);
     case 'nav':return go(arg);
     case 'day':st.day=i;save();return go('home',page!=='home');
     case 'mission':if(dialog.open)dialog.close();return mission(i);
@@ -152,7 +165,7 @@ function act(command){
     case 'help':return help();
     case 'about':return about();
     case 'reset':return modal('Wirklich neu anfangen?','<p>Alle Texte, Sterne und Fortschritte in diesem Browser werden gelöscht. Du kannst sie vorher sichern.</p><div class="row space">'+btn('close','Behalten','btn')+btn('export','Sichern','btn soft')+btn('resetSure','Alles zurücksetzen','link')+'</div>');
-    case 'resetSure':nickname='';try{localStorage.removeItem(nickKey);}catch{}st=blankState();save();active=null;return go('home');
+    case 'resetSure':writingCoach.forget();nickname='';try{localStorage.removeItem(nickKey);}catch{}st=blankState();save();active=null;return go('home');
     case 'export':return exportState();
     case 'import':{const pick=document.createElement('input');pick.type='file';pick.accept='.json';pick.onchange=()=>loadState(pick.files[0]);pick.click();return;}
     case 'applyState':if(pendingState){st={...blankState(),...pendingState};pendingState=null;save();active=null;go('home');}return;
@@ -215,7 +228,7 @@ document.addEventListener('keydown',e=>{
   if(e.isComposing||e.repeat||dialog.open)return;
   if(e.key==='Escape'&&page==='play'){e.preventDefault();pause();return;}
   if(page!=='play')return;
-  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'&&e.target.tagName!=='AUDIO'&&e.target.type!=='checkbox'){
+  if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'&&e.target.tagName!=='AUDIO'&&e.target.type!=='checkbox'&&e.target.type!=='range'){
     if(e.target.tagName==='TEXTAREA'&&!e.ctrlKey&&!e.metaKey)return;
     const inputs=$$('#task input[data-field]');const index=inputs.indexOf(e.target);
     if(index>=0&&index<inputs.length-1&&!attempt().result){e.preventDefault();inputs[index+1].focus();return;}
@@ -239,4 +252,4 @@ addEventListener('storage',e=>{
     if(page!=='duo'&&page!=='race')render(false);
   }catch{}
 });
-save();render(true);paperLink();
+save();render(true);paperLink();radioLink();writingCoach.link();

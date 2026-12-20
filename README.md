@@ -9,6 +9,12 @@ Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst d
 - Lesen mit Textbelegen, Mediation, Chat und Reiseblog mit Selbstcheck
 - Seerennen, Fehlerpost, Familienquiz und zwei Proben
 
+## Bilder und Hörspiele
+
+Wechsle oben über **Bilder** zwischen [Original](https://nivoc.github.io/nessie-quest/#original) und [Nordisch](https://nivoc.github.io/nessie-quest/#nordisch). Dein Spielstand bleibt gleich.
+
+Unter [Hörspiele](https://nivoc.github.io/nessie-quest/#hoerspiel) kannst du fünf Lesegeschichten mit Geräuschen oder nur mit Stimme hören. Tippe auf den kleinen Lautsprecher neben einer Zeile, um sie nachzusprechen. In [The bell that saved the show](https://nivoc.github.io/nessie-quest/#hoerspiel-bell) schlägt die Glocke auf eins und drei. Klatsche auf zwei und vier. Nach zwei Takten setzt das aufgenommene Klatschen aus.
+
 ## Die Papiermission
 
 In der [Fallakte zum Ausdrucken](papier/01-Nessies-Fallakte.pdf) ist der Pokal für das Shinty-Finale verschwunden. Nimm dir einen Stift und starte mit Blatt 1. Die sechs Seiten passen zu den Stationen mit dem kleinen Blattsymbol. Drucke sie auf A4 einseitig aus.
@@ -21,12 +27,18 @@ Die Offline-Datei enthält beide Druckvorlagen und alle Hörtexte. Die gedruckte
 
 Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 
-Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien werden vom selben Standort geladen. Es gibt keine Benutzerkonten und keinen Server für Spieleingaben.
+Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien kommen von GitHub Pages. Es gibt keine Benutzerkonten im Spiel.
+
+## Optionaler Schreibcoach
+
+Der geschützte [Schreibcoach](https://nivoc.github.io/nessie-quest/#schreibcoach) ist ein befristetes Zusatzangebot für die Familie. Auf der Online-Seite kannst du in freien Schreibaufgaben einen KI-Tipp anfordern. Erst wenn du den Entwurf geprüft hast und **Tipp anfordern** drückst, übermittelt dein Browser den Text, die Aufgabennummer und den Zugangscode über HTTPS an den zugehörigen Cloudflare Worker. Für den Vorschlag verarbeitet [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/) die Aufgabe mit deinem Entwurf. Nutze erfundene Beispiele und lasse private Informationen weg.
+
+Die KI kann sich irren und vergibt keine Punkte. In den Proben, auf Papier und in der Offline-Datei bleibt der Coach aus. Der Selbstcheck und alle Aufgaben sind ohne Code zugänglich.
 
 ## Material
 
 Eigenständiges Übungsprojekt zu Schottland, passend zu *Green Line 2*, Unit 2. Die Übungen, Zeitvorschläge und Musterlösungen sind Lernhilfen. Freie Texte werden nicht benotet.
 
-- Illustrationen für das Spiel mit OpenAI ImageGen.
+- Beide Bildwelten wurden mit OpenAI ImageGen gestaltet. Die zusätzlichen Geräusche und Musikmotive sind eigens für Nessie synthetisiert.
 - Lokale Sprachsynthese mit Piper. Die britischen Stimmen sind [Alba](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium) mit [Daten der University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/3270) unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) sowie [Cori](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/high) mit LibriVox-Material.
 - Die Lizenzen der Schriften [Fredoka](assets/fredoka-LICENSE.txt) und [Nunito](assets/nunito-LICENSE.txt) liegen im Ordner für die Medien.

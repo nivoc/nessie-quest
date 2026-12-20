@@ -34,7 +34,7 @@ const trainingCatalog={
     ['reading1','book','An awkward dinner','Holly & Amber · Unit 2, S. 38 und 41'],
     ['reading2','book','The smallest stage','Fringe · Textbelege finden'],
     ['reading3','book','A different view','Glasgow · mit Belegen antworten'],
-    ['reading4','book','The silver bell','Ein Schulfest · mit Belegen antworten'],
+    ['reading4','book','The bell that saved the show','Ein Schulfest · mit Belegen antworten'],
     ['single-legend','chat','Greyfriars Bobby','Eine Legende auf Englisch nacherzählen'],
     ['single-blog','pen','Reiseblog zum Fringe','Besuch im August'],
     ['single-blog2','pen','Edinburgh Castle','Reiseführer mit Absätzen'],
@@ -68,7 +68,8 @@ function trainPage(){
     (pending.length?'<div class="surface pending"><h3>Weitermachen</h3><div class="row">'+pending.map(r=>btn('resume:'+r.key,esc(r.title)+' · '+(r.pos+1)+'/'+r.ids.length,'btn soft','play')).join('')+'</div></div>':'')+
     '<div class="shortcuts">'+shortcuts()+'</div><section class="training">'+tabBar(categories,group,'group')+
     '<div class="row between groupintro"><p>'+desc+'</p>'+(progress?'<div class="metric">'+progress[0]+' <b>'+progress[1]+' / '+progress[2]+'</b>'+bar(progress[1],progress[2])+'</div>':'')+'</div>'+
-    (group==='words'?wordTrack():'')+'<div class="train-grid">'+trainingCatalog[group].map(([key,i,title,sub],j)=>tile('practice:'+key,i,title,key==='saved'?st.starred.length+' Einträge aus deinem Lernheft':sub,['mint','blue','purple','yellow'][j%4])).join('')+'</div></section></main>';
+    (group==='skills'&&writingCoach.available()?btn('coachMenu',ness(4,'tiny')+'<span><strong>Schreibcoach</strong><small>Schreib selbst und hol dir einen KI-Tipp mit Familiencode</small></span>'+ic('pen',22),'radio-invite coach-invite'):'')+
+    (group==='words'?wordTrack():group==='skills'?btn('radio',ness(3,'tiny')+'<span><strong>Nessies Hörspiele</strong><small>5 Geschichten zum Mitlesen und Nachsprechen</small></span>'+ic('play',22),'radio-invite'):'')+'<div class="train-grid">'+trainingCatalog[group].map(([key,i,title,sub],j)=>tile('practice:'+key,i,title,key==='saved'?st.starred.length+' Einträge aus deinem Lernheft':sub,['mint','blue','purple','yellow'][j%4])).join('')+'</div></section></main>';
 }
 function practise(key,option){
   if(key==='duo')return startDuo();

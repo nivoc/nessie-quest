@@ -1,5 +1,6 @@
 // Gleiche Strichführung für alle interaktiven Symbole.
 const shapes={
+ art:'<rect x="2.5" y="3.5" width="19" height="17" rx="3"/><circle cx="8" cy="9" r="1.7"/><path d="m3 17 4.8-4 3.3 2.5 5.2-6 5.2 6.4"/>',
  map:'<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/>',
  target:'<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 7-7m0 0V3l3-2v3h3l-3 3h-3z"/>',
  book:'<path d="M12 6C9 4 5 3.8 2 4.5V19c3-.7 7-.5 10 1.5 3-2 7-2.2 10-1.5V4.5C19 3.8 15 4 12 6v14"/>',

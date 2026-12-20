@@ -256,15 +256,11 @@ function partialHint(q,a){
 }
 
 function playBody(){
-  const r=run(),q=question(),a=attempt(),m=missions[r.mi],reading=readings[q.reading];
+  const r=run(),q=question(),a=attempt(),m=missions[r.mi],key=episodeKey(q),reading=storyText(key);
   let extra='';
   if(reading){
     extra='<aside class="surface passage"><div class="overline">'+ic('book',18)+' '+esc(reading.source)+'</div><h2 lang="en">'+esc(reading.title)+'</h2>'+
-      (q.kind==='evidence'?'<div class="readtask"><b lang="en">'+esc(q.title)+'</b><small>Tippe die eine Zeile an, die es belegt.</small></div>':'')+
-      '<div lang="en" class="lines">'+reading.lines.map((s,i)=>{
-        const inner='<span class="ln">'+(i+1)+'</span><span>'+esc(s)+'</span>';
-        return q.kind==='evidence'?btn('choose:'+(i+1),inner,'evidence'):'<p>'+inner+'</p>';
-      }).join('')+'</div></aside>';
+      storyPanel(key,q,r.exam)+'</aside>';
   }
   if(q.track){
     const t=tracks[q.track];
@@ -323,12 +319,13 @@ function compose(q,a){
     const ph=chat?(i%2?'Deine Antwort …':'Sams Nachricht …'):q.goal==='german'?'Schreib hier deine Nachricht …':short?'Deine Antwort auf Englisch …':'Write your text here …';
     return '<label class="'+(chat?'bubble who'+i%2:'writefield')+'">'+(chat?'<b>'+label+'</b>':'')+'<textarea lang="'+(q.goal==='german'?'de':'en')+'" aria-label="'+esc(label)+(chat?' '+(i+1):'')+'" data-field="'+i+'" rows="'+(chat?2:short?3:q.goal==='blog'?10:6)+'" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="'+esc(ph)+'" '+(readonly?'readonly':'')+'>'+esc(a.values[i])+'</textarea></label>';
   }).join('');
-  const intro=(q.sourceText?'<details open class="source"><summary>Die Geschichte ein- oder ausblenden</summary><p lang="en">'+esc(q.sourceText)+'</p></details>':'')+
+  const intro=(q.sourceText&&q.id!=='legend'?'<details open class="source"><summary>Die Geschichte ein- oder ausblenden</summary><p lang="en">'+esc(q.sourceText)+'</p></details>':'')+
     (q.facts?'<div class="facts">'+ic('pin',17)+esc(q.facts)+'</div>':'');
   if(a.paper)return intro+handwriting(q,a,readonly);
   return intro+(readonly?'':btn('writePaper','Auf Papier schreiben','textbtn pen-choice','pen'))+
     '<div class="'+(chat?'phone':'writing')+'">'+inputs+'</div><div class="row between writemeta"><span id="words">'+wordMeter(q,a)+'</span>'+
-    (st.book[q.id]&&!readonly&&!run().exam?btn('previous','Letzter Text','textbtn','book'):'<small>'+(run().exam?'Vergleich am Ende':'Mit Selbstcheck')+'</small>')+'</div>';
+    (st.book[q.id]&&!readonly&&!run().exam?btn('previous','Letzter Text','textbtn','book'):'<small>'+(run().exam?'Vergleich am Ende':'Mit Selbstcheck')+'</small>')+'</div>'+
+    (readonly||run().exam?'':writingCoach.panel(q,a));
 }
 function wordMeter(q,a){
   const n=countWords(a.values.join(' '));
@@ -418,6 +415,7 @@ function box(q,a,r){
   const html='<div class="row between topictag"><span class="overline">'+esc(names[q.tag])+(q.ref?' · '+esc(q.ref):'')+'</span>'+
     (q.word!==undefined&&!r.exam?iconBtn('bookmark:'+q.word,'heart',st.starred.includes(q.word)?'Wort von Merkliste nehmen':'Wort merken','iconbtn fav '+(st.starred.includes(q.word)?'loved':'')):'')+'</div>'+
     '<h2>'+heading+'</h2>'+(ev?'<div class="linechoice">'+(a.choice?'Zeile '+a.choice+' · '+esc(readings[q.reading].lines[a.choice-1]):cue)+'</div>':cue?'<p class="cue">'+esc(cue)+'</p>':'')+
+    (q.reading&&!ev&&!r.exam?readQuestion(q):'')+
     (q.dictate?btn('hear:'+q.sound,'Wort abspielen','btn soft say','sound'):'')+
     (q.kind==='editor'?editor(q,a):q.kind==='fill'?fields(q,a):q.kind==='pick'?choiceBox(q,a):match?matchBoard(q,a):q.kind==='build'?builder(q,a):self?compose(q,a):'')+
     (done?feedback(q,a):a.comparing?comparison(q,a):a.hint?'<div class="tip" id="tryfirst" role="status">'+ic('hint')+'<div><b>'+(a.tries?'Noch ein Versuch!':'Nessies Tipp')+'</b><p>'+esc(partialHint(q,a))+'</p></div></div>':'');
