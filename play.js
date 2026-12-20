@@ -456,7 +456,7 @@ function finishPage(){
     (own?'<div><strong>'+own+'</strong><span>Selbstcheck'+(own===1?'':'s')+'</span></div>':'')+
     '<div><strong>'+review.length+'</strong><span>zum Üben</span></div></div>'+
     (review.length?'<p class="muted">Diese Aufgaben bleiben für dich vorgemerkt. Du kannst sie gleich oder später noch einmal üben.</p>':'')+
-    (m?paperInvite(mi):'')+'<div class="row center">'+(review.length?btn('again','Kniffliges wiederholen','btn soft','retry'):'')+more+next+'</div>'+extra+
+    (m?paperInvite(mi):r.key==='clock'?lessons.paperTicket():'')+'<div class="row center">'+(review.length?btn('again','Kniffliges wiederholen','btn soft','retry'):'')+more+next+'</div>'+extra+
     (m||r.from==='train'?'<div class="row center space">'+btn('nav:home','Zur Übersicht','link','map')+btn('rest','Kleine Pause','link','coffee')+'</div>':'')+'</section>'+
     '<details class="surface recap"><summary>Deine Antworten ansehen</summary>'+recap(r)+'</details></main>';
 }

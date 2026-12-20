@@ -19,6 +19,8 @@ Nessie wartet auf ihren Zug. Stell die Uhr auf 10 Uhr und schau dir an, wie viel
 
 Die Hinfahrt und die Rückfahrt haben je sieben eigene Rätsel zu **since** und **for**. Du findest die Extra-Mission an beiden Tagen unter **Deine Missionen**. Dabei sammelst du Sterne. Die Buchstaben für die beiden Schlösser gehören weiter zu den zwölf Hauptmissionen.
 
+Lust auf Papier? Drucke die [Fahrkarte](https://nessie.nivoc.workers.dev/papier/06-Nessies-Fahrkarte.pdf) auf eine A4-Seite, falte die Lösungen nach hinten und löse das Gleisrätsel. Scanne den QR-Code oder [lass deine Fahrkarte hier abstempeln](https://nessie.nivoc.workers.dev/#fahrkarte). Du kannst das englische Zahlwort oder die Ziffer eingeben. Der Stempel bleibt in diesem Browser.
+
 ## Bilder und Hörspiele
 
 Beim ersten Besuch startet Nessie in der nordischen Ausgabe. Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nessie.nivoc.workers.dev/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nessie.nivoc.workers.dev/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nessie.nivoc.workers.dev/#farbspiel) reist du durch einen Papierschnitt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.

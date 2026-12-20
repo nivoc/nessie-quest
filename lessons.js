@@ -185,6 +185,39 @@ const lessons=(()=>{
       '<span class="ls-ticket-button">'+ic(current?'play':done?'retry':'play',16)+label+'</span>'+
       (current?bar(current.pos,7):''),'ls-ticket');
   }
+  function paperTicket(){
+    return '<aside class="ls-paper-ticket" aria-label="Mit Stift und Papier">'+paperPDF(4)+
+      button('ticket','<span data-ticket-label>'+(st.done.ticket?'Fahrkarte gestempelt':'Gleis eingeben')+'</span>','link',st.done.ticket?'check':'pen')+'</aside>';
+  }
+  function ticket(){
+    stopAudio();
+    const atClock=page==='play'&&run()?.key==='clock';
+    const won=st.done.ticket;
+    const boarding=won?
+      '<div class="case-win" role="status"><span class="case-stamp">3</span><div><b>Fahrkarte gestempelt!</b>'+
+      '<p lang="en">Platform three! All aboard for Glasgow!</p><p>Das war der Trick. <b>Half an hour</b> dauert eine halbe Stunde. <b>Half past ten</b> ist eine Uhrzeit.</p></div></div>':
+      '<div class="case-check"><label for="ls-platform">Gleis aus Teil B</label>'+
+      '<input id="ls-platform" type="text" maxlength="14" autocomplete="off" spellcheck="false" aria-describedby="ls-platform-tip" data-case-enter="lesson:punch">'+
+      button('punch','Stempeln','btn','check')+'</div><p class="case-hint" id="ls-platform-tip" role="status"></p>';
+    modal('Deine Fahrkarte','<div class="case-stop">'+pic('map-2','stop-photo')+
+      '<div><span class="overline">Die Bahnhofsuhr · Since oder for?</span><h3>Wo fährt Nessies Zug ab?</h3>'+
+      '<p>Falte den Lösungsstreifen nach hinten. Kreise auf der Fahrkarte fünf Buchstaben ein. Sie ergeben eine englische Zahl.</p></div></div>'+
+      boarding+'<div class="case-foot">'+paperPDF(4)+(atClock?btn('close','Zurück zur Uhr','link','timer'):button('clock','Zur Bahnhofsuhr','link','timer'))+'</div>');
+    dialog.classList.add('paper-dialog');
+    if(!won&&matchMedia('(pointer:fine)').matches)$('#ls-platform').focus({preventScroll:true});
+  }
+  function punch(){
+    const field=$('#ls-platform');
+    if(!dialog.open||!field||st.done.ticket)return;
+    const solution=field.value.trim().toLowerCase().replace(/^(?:platform|gleis)\s*/,'').replace(/[\s.!-]/g,'');
+    if(!['three','3'].includes(solution)){
+      field.select();
+      return caseError('Lies die Buchstaben von oben nach unten. Achte auf den Unterschied zwischen last summer und the last two hours.','ls-platform-tip');
+    }
+    st.done.ticket=true;save();
+    $$('[data-ticket-label]').forEach(label=>{label.textContent='Fahrkarte gestempelt';});
+    ticket();ping('win');
+  }
   function startClock(){
     // Nur eine abgeschlossene Fahrt wechselt das Set. Einzelne Wiederholungen zählen nicht.
     const trip=st.done.clock%2===1?1:0;
@@ -515,7 +548,7 @@ const lessons=(()=>{
     const label=r.pos?'Neues Thema':'Vor dem Quiz';
     return '<main class="ls-stage"><div class="ls-top">'+iconBtn('pause','x','Speichern & zur Übersicht')+
       '<div><span class="ls-cap">'+label+'</span><h1>'+esc(r.title)+'</h1></div>'+ness(1,'ls-mascot')+'</div>'+
-      frame(front,r.mi)+'<div class="ls-end">'+btn('pause','Pause & speichern','link','coffee')+'</div></main>';
+      frame(front,r.mi)+(r.key==='clock'?paperTicket():'')+'<div class="ls-end">'+btn('pause','Pause & speichern','link','coffee')+'</div></main>';
   }
   function open(s){
     stopAudio();
@@ -539,6 +572,8 @@ const lessons=(()=>{
   }
   function action(cmd,value){
     if(cmd==='clock')return startClock();
+    if(cmd==='ticket')return ticket();
+    if(cmd==='punch')return punch();
     if(cmd==='browse')return browse(value);
     if(cmd==='explain'){
       if(page!=='play'||!run()||run().exam)return;
@@ -600,10 +635,11 @@ const lessons=(()=>{
   function link(){
     const anchors={'#zeiten':'perfect','#passiv':'passive','#since-for':'since','#been':'mix'};
     const hash=location.hash.toLowerCase();
-    if(hash==='#bahnhofsuhr'){
+    if(hash==='#bahnhofsuhr'||hash==='#fahrkarte'){
       if(page==='play'&&run()?.exam)return;
       try{history.replaceState(history.state,'',location.pathname+location.search);}catch{}
-      startClock();return;
+      if(hash==='#fahrkarte')ticket();else startClock();
+      return;
     }
     if(!Object.hasOwn(anchors,hash))return;
     if(page==='play'&&run()?.exam)return;
@@ -614,5 +650,5 @@ const lessons=(()=>{
   dialog.addEventListener('close',()=>{
     if(!dialog.open&&dialog.querySelector('.ls-card')){stopAudio();popup=null;dialog.replaceChildren();}
   });
-  return {pending,screen,action,game,shelf,link,topic,section,clockTile};
+  return {pending,screen,action,game,shelf,link,topic,section,clockTile,paperTicket};
 })();

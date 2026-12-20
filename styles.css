@@ -1248,3 +1248,13 @@ dialog.ls-modal{max-width:min(95vw,790px);max-height:92dvh}
  .ls-actions .btn:last-child{white-space:normal}
  .ls-english .ls-when{display:inline}
 }
+
+.ls-paper-ticket{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;margin:12px auto 4px}
+.ls-paper-ticket .btn,.ls-paper-ticket .link{min-height:42px;padding:8px 13px;font-size:.95rem;gap:8px}
+.finish .ls-paper-ticket{margin:0 auto 18px}
+#ls-platform{width:7.7em;flex:1}
+@media(max-width:480px){
+ .ls-paper-ticket{gap:4px}
+ .ls-paper-ticket .btn,.ls-paper-ticket .link{font-size:.875rem;gap:4px;padding-inline:8px}
+ .ls-paper-ticket svg{width:16px}
+}
