@@ -211,6 +211,7 @@ function finishRound(){
   }
   const result={...r,when:Date.now()};
   if(r.mi!==undefined){result.fresh=!st.done[r.mi];st.done[r.mi]=true;}
+  if(r.key==='clock')st.done.clock=(Number(st.done.clock)||0)+1;
   delete st.runs[active];
   st.last=result;
   if(r.exam)st.exam=result;
@@ -256,6 +257,7 @@ function partialHint(q,a){
 }
 
 function playBody(){
+  if(lessons.pending(run()))return lessons.screen(run());
   const r=run(),q=question(),a=attempt(),m=missions[r.mi],key=episodeKey(q),reading=storyText(key);
   let extra='';
   if(reading){
@@ -276,7 +278,7 @@ function playBody(){
     (r.pos===0&&m?'<div class="talk">'+ness(r.exam?4:1,'tiny')+'<p>'+esc(m.intro)+'</p></div>':r.exam?'<div class="examlabel">'+ic('shield',17)+' Mini-Probe · Auswertung am Ende</div>':'')+
     '<div class="desk">'+extra+'<div id="task" class="surface question"></div></div>'+
     '<div class="under">'+btn('pause','Pause & speichern','link','coffee')+
-    (r.exam?'':btn('notes','Merkhilfe','link','book'))+'</div></main>';
+    (r.exam?'':btn('lesson:explain','Noch mal erklären','link','hint')+btn('notes','Merkhilfe','link','book'))+'</div></main>';
 }
 function gapTitle(q,a){
   const parts=q.title.split('___');
@@ -444,11 +446,11 @@ function finishPage(){
   r.answers.forEach((a,i)=>{if(a.result==='clean')right++;if(['help','miss'].includes(a.result))review.push(r.ids[i]);});
   const code=m?'<div class="newletter"><span class="tile earned">'+codeLetters[d][mi%6]+'</span><b>'+(r.fresh?'Buchstabe gefunden!':'Noch einmal geschafft!')+'</b></div>':'';
   const next=m?(n===undefined?btn('code:'+d,st.solved[d]?'Zur Belohnung':'Code knacken','btn gold','key'):btn('mission:'+n,'Nächste Mission','btn','play')):btn('nav:'+(r.from==='train'?'train':'home'),r.from==='train'?'Zum Training':'Zum Abenteuer','btn','map');
-  const more=r.returnTo?btn(r.returnTo,'Neue Runde','btn ghost','retry'):'';
+  const more=r.key==='clock'?btn('lesson:clock',st.done.clock%2===1?'Zur Rückfahrt':'Noch eine Fahrt','btn ghost','retry'):r.returnTo?btn(r.returnTo,'Neue Runde','btn ghost','retry'):'';
   const extra=m||r.pack!==undefined?packInvite():'';
   const total=r.ids.length;
   return '<main class="narrow finish"><section class="surface center">'+ness(5,'winner')+'<span class="overline">'+esc(r.title)+'</span><h1>'+(m?'Mission geschafft!':'Gut gemacht'+(nickname?', '+esc(nickname):'')+'!')+'</h1>'+code+
-    (m?'<p>'+esc(m.outro)+'</p>':'')+
+    (m?'<p>'+esc(m.outro)+'</p>':r.key==='clock'?'<div class="ls-stamp">'+ic('timer')+' '+(st.done.clock%2===1?'Hinfahrt geschafft!':'Zurück am Bahnhof!')+'</div><p>Sag zum Abschied einmal, seit wann du wartest (<b>since</b>), und einmal, wie lange (<b>for</b>).'+(st.done.clock===1?' Auf der Rückfahrt warten sieben neue Rätsel auf dich.':'')+'</p>':'')+
     '<div class="scores"><div>'+ic('star',24)+'<strong>+'+total+'</strong><span>Sterne</span></div>'+
     (total>own?'<div><strong>'+right+' / '+(total-own)+'</strong><span>'+(r.exam?'richtig':'ohne Hilfe')+'</span></div>':'')+
     (own?'<div><strong>'+own+'</strong><span>Selbstcheck'+(own===1?'':'s')+'</span></div>':'')+
@@ -488,6 +490,7 @@ function playClick(cmd,arg,z){
     el.innerHTML=ic('timer')+(slow?'Normaltempo':'Langsamer');el.setAttribute('aria-pressed',String(slow));return;
   }
   if(cmd==='pause'){pause();return;}
+  if(!$('#task'))return;
   if(cmd==='next'){nextStep();return;}
   if(cmd==='previous'){
     if(!a.result){a.helped=true;save();}

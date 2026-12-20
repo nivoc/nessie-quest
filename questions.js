@@ -341,3 +341,30 @@ sets.edit=lettersToEdit.map(([draft,fix,note,hint,why,sound],i)=>{
       answers:[[fix]],model:draft.replace('['+old+']',fix)});
   return id;
 }).join(' ');
+
+// Die Bahnhofsuhr. Zwei eigenständige Fahrten mit je sieben Aufgaben nur zu since und for.
+const clockTrips=[
+  [
+    ['Nessie has been at the station ___ eight o’clock.','since','Kannst du die Angabe auf der Uhr zeigen?','Acht Uhr ist ein bestimmter Moment. Dort hat das Warten begonnen.'],
+    ['It’s eleven now. She has been waiting ___ three hours.','for','Wie lange ist es von acht bis elf?','Drei Stunden kannst du messen. Das ist die Dauer.'],
+    ['The train has been late ___ a long time.','for','Eine Zeitspanne muss keine Zahl enthalten.','A long time sagt, wie lange es schon so ist.'],
+    ['Nessie has known the driver ___ they met at the festival.','since','Ihr Treffen war der Anfang der Bekanntschaft.','Auch ein ganzer Satz kann den Start beschreiben. They met nennt das Ereignis.'],
+    ['The station café has been closed ___ last Friday.','since','Findest du last Friday im Kalender?','Der letzte Freitag ist ein bestimmter Tag. An diesem Tag wurde das Café geschlossen.'],
+    ['The little clock has been broken ___ the last two days.','for','Entscheide, was die ganze Angabe the last two days meint.','Die letzten beiden Tage bilden zusammen eine Zeitspanne. Last allein verrät die Lösung noch nicht.'],
+    ['The train has been here ___ five minutes. It has been here ___ noon.','for|since','Es ist 12.05 Uhr. Der Zug ist um 12 Uhr angekommen.','Five minutes ist die Dauer. Noon ist der Startpunkt. Beides beschreibt dieselbe Wartezeit.']
+  ],
+  [
+    ['Finn has been on the train ___ half an hour.','for','Könntest du eine halbe Stunde mit einer Stoppuhr messen?','Eine halbe Stunde ist eine Dauer.'],
+    ['The train has been moving ___ half past two.','since','Half past two bedeutet 14.30 Uhr.','Die Uhrzeit zeigt, wann der Zug losgefahren ist.'],
+    ['It has been raining ___ we left Glasgow.','since','Welches Ereignis markiert den Anfang?','We left Glasgow nennt den Moment der Abfahrt.'],
+    ['Finn has had his red backpack ___ years.','for','Auch ohne genaue Zahl kannst du eine Dauer ausdrücken.','Years sagt, wie lange Finn den Rucksack schon hat.'],
+    ['The new railway line has been open ___ 2022.','since','Ist das ein bestimmtes Jahr oder eine Anzahl von Jahren?','2022 zeigt den Beginn im Kalender. Bei einer Dauer hieße es etwa for four years.'],
+    ['The band has been playing ___ the whole journey.','for','Denk an die Länge der Fahrt.','The whole journey umfasst eine Zeitspanne. Die Band spielt die ganze Fahrt über.'],
+    ['We have been back ___ four o’clock. So we have been back ___ twenty minutes.','since|for','Ihr wart um 16 Uhr wieder da. Jetzt ist es 16.20 Uhr.','Four o’clock zeigt den Start. Twenty minutes misst die Zeit bis jetzt.']
+  ]
+].map((trip,j)=>trip.map(([title,answer,hint,why],i)=>{
+  const id='clock'+j+'x'+i;
+  if(i<3)pick(id,'since',title,[answer,answer==='for'?'since':'for'],hint,why,{cue:'Was gehört in die Lücke?',ref:'Die Bahnhofsuhr'});
+  else fill(id,'since',title,i===6?'Beschreibe dieselbe Zeit zweimal. Setze since oder for in beide Lücken ein.':'Schreibe since oder for in die Lücke.',answer,hint,why,{gap:true,ref:'Die Bahnhofsuhr'});
+  return id;
+}));

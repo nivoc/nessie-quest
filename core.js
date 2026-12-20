@@ -173,7 +173,7 @@ function home(){
     greeting(d)+'<p>'+sub+'</p><div class="herorow">'+btn(action,label,'btn gold','play')+
     (m?mini('timer',m.min+' Min.'):'')+'</div></div></section>'+
     paperBanner()+'<div class="sectionhead"><div class="heading"><h2>Deine Missionen</h2><span class="fraction">'+n+' / 6</span></div><div class="switch" aria-label="Lerntag">'+[0,1].map(j=>btn('day:'+j,'Tag '+(j+1),'choice',j?'flag':'sun','aria-pressed="'+(j===d)+'"')).join('')+'</div></div>'+
-    '<section class="quests" aria-label="Missionen an Tag '+(d+1)+'">'+cards+'</section>'+
+    lessons.clockTile()+'<section class="quests" aria-label="Missionen an Tag '+(d+1)+'">'+cards+'</section>'+
     '<div class="barbox"><div><h3>'+ic('key')+' Dein Codewort</h3><span>'+(n===6?'Sechs Buchstaben gefunden!':'Für jede Mission gibt’s einen Buchstaben.')+'</span></div><div class="letters">'+letters(d)+'</div>'+btn('code:'+d,st.solved[d]?'Ansehen':n===6?'Knacken':'Zur Truhe','btn soft',n===6?'key':'lock')+'</div>'+
     wordTrack()+'<div class="asidehead listen-head"><h2>Lust auf eine Extrarunde?</h2>'+btn('radio','Hörspiele','btn soft','phones')+'</div><div class="shortcuts">'+shortcuts()+'</div></main>';
 }

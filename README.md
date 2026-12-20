@@ -9,6 +9,16 @@ Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst d
 - Lesen mit Textbelegen, Mediation, Chat und Reiseblog mit Selbstcheck
 - Seerennen, Fehlerpost, Familienquiz und zwei Proben
 
+## Erst verstehen, dann spielen
+
+Vor jedem neuen Thema kannst du ein Beispiel ausprobieren. Vergleiche [die Zeiten](https://nessie.nivoc.workers.dev/#zeiten), verwandle [Aktiv in Passiv](https://nessie.nivoc.workers.dev/#passiv) oder entdecke, [was auf „been“ folgt](https://nessie.nivoc.workers.dev/#been). Tippe auf das unterstrichene Verb, um die Formen zu sehen. Bei **Satz selbst legen** darfst du in Ruhe experimentieren. Erst mit **Zum Quiz** beginnt die Wertung. In einer Übung kannst du **Noch mal erklären** wählen. Das zählt als Hilfe. In den Proben gibt es nur vorab einen Arbeitsplan.
+
+### Extra-Mission · [Die Bahnhofsuhr](https://nessie.nivoc.workers.dev/#bahnhofsuhr)
+
+Nessie wartet auf ihren Zug. Stell die Uhr auf 10 Uhr und schau dir an, wie viel Zeit bis 12 Uhr vergeht. Der rote Punkt zeigt den Start (*since ten o’clock*), der gelbe Bogen die Dauer (*for two hours*). Kannst du beide Sätze bilden, wenn Nessie erst um 11 Uhr ankommt?
+
+Die Hinfahrt und die Rückfahrt haben je sieben eigene Rätsel zu **since** und **for**. Du findest die Extra-Mission an beiden Tagen unter **Deine Missionen**. Dabei sammelst du Sterne. Die Buchstaben für die beiden Schlösser gehören weiter zu den zwölf Hauptmissionen.
+
 ## Bilder und Hörspiele
 
 Beim ersten Besuch startet Nessie in der nordischen Ausgabe. Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nessie.nivoc.workers.dev/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nessie.nivoc.workers.dev/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nessie.nivoc.workers.dev/#farbspiel) reist du durch einen Papierschnitt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.

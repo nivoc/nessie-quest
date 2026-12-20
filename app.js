@@ -18,7 +18,7 @@ function render(top=true){
   if(page==='home')window.nessieMove?.show();
   if(!permanent&&normal)root.insertAdjacentHTML('afterbegin','<div class="warning">Dieser Browser speichert nur für diese Sitzung. Sichere deinen Stand über „Hilfe & Spielstand“.</div>');
   if(top)scrollTo({top:0,left:0,behavior:'instant'});
-  if(page==='play')showTask(true);
+  if(page==='play'&&$('#task'))showTask(true);
 }
 try{history.replaceState({page:'home'},'');}catch{}
 addEventListener('popstate',ev=>{
@@ -51,7 +51,7 @@ function rest(){
   },500);
 }
 function help(){
-  modal('Hilfe & Spielstand','<h3>Erst einmal nur drei Minuten</h3><p>Starte auf der Seite „Abenteuer“ mit der ersten Mission. Jede Mission gibt einen Buchstaben für die Truhe. Es gibt keine gesperrten Themen. Du darfst auch mit Tag 2 anfangen.</p><p>Die Eingabetaste prüft deine Antwort. Nach einem Treffer drückst du sie noch einmal zum Weitergehen. Für eine Pause nutze das × oben links.</p><p>Über „Training“ kannst du dir eine Runde zusammenstellen und Pausen fortsetzen. Nutze das Lautsprechersymbol oben für Spieltöne. Die Hörtexte spielst du immer selbst ab.</p><div class="row space">'+btn('learn:plan','Plan für beide Tage','btn soft','flag')+btn('paper','Papiermission','btn ghost','printer')+btn('joke','Witzpause','btn ghost','smile')+btn('nick','Spitzname','btn ghost','pen')+'</div>'+
+  modal('Hilfe & Spielstand','<h3>Erst einmal nur drei Minuten</h3><p>Starte auf der Seite „Abenteuer“ mit der ersten Mission. Vor einem neuen Thema kannst du Beispiele verändern oder eine Karte abdecken. Mit „Zum Quiz“ geht es zur Aufgabe. „Noch mal erklären“ öffnet die Hilfe. Jede Mission gibt einen Buchstaben für die Truhe. Es gibt keine gesperrten Themen. Du darfst auch mit Tag 2 anfangen.</p><p>Die Eingabetaste prüft deine Antwort. Nach einem Treffer drückst du sie noch einmal zum Weitergehen. Für eine Pause nutze das × oben links.</p><p>Über „Training“ kannst du dir eine Runde zusammenstellen und Pausen fortsetzen. Nutze das Lautsprechersymbol oben für Spieltöne. Die Hörtexte spielst du immer selbst ab.</p><div class="row space">'+btn('learn:plan','Plan für beide Tage','btn soft','flag')+btn('paper','Papiermission','btn ghost','printer')+btn('joke','Witzpause','btn ghost','smile')+btn('nick','Spitzname','btn ghost','pen')+'</div>'+
     '<hr><h3>Dein Stand gehört dir</h3><p>Aufgaben, Texte und Sterne bleiben in diesem Browser, auf diesem Gerät und unter dieser Adresse. Eine andere Adresse oder die Offline-Datei hat einen eigenen Stand. Speichere für einen Wechsel deine Sicherung und lade sie dort wieder.</p><p class="muted">Die Sicherung enthält auch deine selbst geschriebenen Texte. Bewahre sie bei dir auf.</p><div class="row space">'+btn('export','Stand sichern','btn','bag')+btn('import','Stand laden','btn ghost','book')+'</div>'+
     (window.nessieMove?'<p class="space">'+btn('seeMove','Alten Stand von GitHub holen','link','star')+'</p>':'')+
     (location.protocol!=='file:'||!MEDIA['loch.webp']?'<p class="space"><a class="link" href="./Nessie-Quest.html" download="Nessie-Quest.html">'+ic('bag')+' Offline-Datei herunterladen</a></p>':'')+
@@ -122,6 +122,7 @@ function toggleHeart(n){
 function act(command){
   const [cmd,arg,z]=command.split(':'),i=Number(arg);
   switch(cmd){
+    case 'lesson':return lessons.action(arg,z);
     case 'radio':return radioMenu();
     case 'listen':return openEpisode(arg);
     case 'listenTask':return practise(episodes[arg][0]);
@@ -180,7 +181,7 @@ function act(command){
     case 'print':window.print();return;
     case 'printReward':document.body.classList.add('modal-print');window.print();return;
     case 'duo':return startDuo();
-    case 'duoPlay':return duoStart();
+    case 'duoPlay':return lessons.game('family',duoStart);
     case 'duopick':return duoPick(i);
     case 'duonext':return duoNext();
     case 'chooseRace':return chooseRace();
@@ -233,7 +234,7 @@ document.addEventListener('toggle',e=>{
 document.addEventListener('keydown',e=>{
   if(e.isComposing||e.repeat||dialog.open)return;
   if(e.key==='Escape'&&page==='play'){e.preventDefault();pause();return;}
-  if(page!=='play')return;
+  if(page!=='play'||!$('#task'))return;
   if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&e.target.tagName!=='SUMMARY'&&e.target.tagName!=='AUDIO'&&e.target.type!=='checkbox'&&e.target.type!=='range'){
     if(e.target.tagName==='TEXTAREA'&&!e.ctrlKey&&!e.metaKey)return;
     const inputs=$$('#task input[data-field]');const index=inputs.indexOf(e.target);
@@ -258,4 +259,4 @@ addEventListener('storage',e=>{
     if(page!=='duo'&&page!=='race')render(false);
   }catch{}
 });
-save();render(true);paperLink();radioLink();writingCoach.link();window.nessieMove?.openLink();
+save();render(true);paperLink();radioLink();lessons.link();writingCoach.link();window.nessieMove?.openLink();

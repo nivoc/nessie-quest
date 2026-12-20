@@ -63,7 +63,7 @@ function tabBar(tabs,current,cmd){
 function trainPage(){
   const pending=Object.values(st.runs);
   const progress=group==='words'?['Einträge selbst geschrieben',wordCount(),vocab.length]:group==='verbs'?['Verben mit Form 3 geübt',verbCount(),verbs.length]:null;
-  const desc=group==='words'?'Alle Wörter von fringe bis crane. Beim freien Training übst du zuerst Unsicheres und dann neue Wörter.':group==='verbs'?'Starte mit go, see und write. Die weiteren Verben sind eine Übungsauswahl.':group==='grammar'?'Übe gezielt in kurzen Runden. Im Lernheft findest du die Regeln.':group==='skills'?'Übe mit neuen Geschichten zu Unit 2. Die Schreibziele sind Vorschläge.':'Spiele kurz allein oder zu zweit. In den Proben gibt es die Auflösung erst am Schluss.';
+  const desc=group==='words'?'Alle Wörter von fringe bis crane. Beim freien Training übst du zuerst Unsicheres und dann neue Wörter.':group==='verbs'?'Starte mit go, see und write. Die weiteren Verben sind eine Übungsauswahl.':group==='grammar'?'Verändere zuerst einen Beispielsatz. Mit „Zum Quiz“ startest du die Aufgaben.':group==='skills'?'Übe mit neuen Geschichten zu Unit 2. Die Schreibziele sind Vorschläge.':'Spiele kurz allein oder zu zweit. In den Proben gibt es die Auflösung erst am Schluss.';
   return '<main class="wrap">'+titleRow('Dein Trainingsplatz','Wähle ein Thema oder spiel eine kurze Runde zwischendurch.',3)+
     (pending.length?'<div class="surface pending"><h3>Weitermachen</h3><div class="row">'+pending.map(r=>btn('resume:'+r.key,esc(r.title)+' · '+(r.pos+1)+'/'+r.ids.length,'btn soft','play')).join('')+'</div></div>':'')+
     '<div class="shortcuts">'+shortcuts()+'</div><section class="training">'+tabBar(categories,group,'group')+
@@ -126,7 +126,7 @@ function ruleSheet(){
 const notesTabs=[['rules','Grammatik','book'],['words','65 Vokabeln','cards'],['verbs','72 Verben','bolt'],['journal','Meine Texte','pen'],['plan','Lernplan','flag']];
 function learnPage(){
   const index=['words','verbs'].includes(bookTab);
-  let body=bookTab==='rules'?ruleSheet():bookTab==='plan'?twoDays():bookTab==='journal'?journal():'';
+  let body=bookTab==='rules'?lessons.shelf()+ruleSheet():bookTab==='plan'?twoDays():bookTab==='journal'?journal():'';
   if(index){
     const words=bookTab==='words';
     body='<div class="surface bookpanel"><div class="searchrow"><label>'+ic('search')+'<input autocomplete="off" type="search" id="search" placeholder="Englisch oder Deutsch suchen" aria-label="Im Lernheft suchen" value="'+esc(searchTerm)+'"></label>'+

@@ -24,7 +24,7 @@ function startRace(mode){
     }
   }
   race={mode,questions,at:0,hits:0,combo:0,top:0,misses:[],found:false};
-  go('race');
+  lessons.game(mode,()=>go('race'),questions.map(q=>q.review));
 }
 function racePage(){
   const q=race.questions[race.at],end=!q,step=race.at+Number(race.found);
