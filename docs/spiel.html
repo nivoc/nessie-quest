@@ -1,17 +1,132 @@
 <!doctype html>
-<html lang="de"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MVOrUVgfPJ4m/kwJyc+QfB177GMzVyQ1/iOAf9JW9gY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Nessie Quest</title>
-<link rel="canonical" href="https://nivoc.github.io/nessie-quest/">
-<noscript><meta http-equiv="refresh" content="0;url=https://nivoc.github.io/nessie-quest/"></noscript>
-<style>body{margin:12vh auto;max-width:28em;padding:1.5rem;background:#f8f6ed;color:#153943;font:1rem/1.5 system-ui}a{color:#075953;font-weight:750}</style>
-</head><body>
-<h1>Nessie Quest</h1>
-<p><a href="https://nivoc.github.io/nessie-quest/">Zum Spiel</a></p>
-<p><a href="https://nivoc.github.io/nessie-quest/#sicherung">Bisherigen Spielstand mitnehmen</a></p>
-<script>location.replace("https://nivoc.github.io/nessie-quest/"+location.hash);</script>
-</body></html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8f6ed">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hP6TM8403ZqdpLh8FfUv2vwoJvxdyP6epVu8Ze0woEg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Nessie Quest · Spielstand sichern</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}
+    body{min-height:100vh;min-height:100svh;display:grid;place-items:center;margin:0;padding:clamp(10px,4vw,25px);background:#f8f6ed;color:#153943;font:450 1rem/1.48 system-ui,sans-serif}
+    main{--pad:clamp(17px,5vw,29px);width:min(100%,31rem);min-width:0;overflow-wrap:anywhere;overflow:hidden;border-radius:18px;background:white;border:1px solid #d5dfd9}
+    header{display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:#e1efea;color:#064f54;font-size:1.28rem;font-weight:840;letter-spacing:-.03em}
+    header img{flex:none}
+    header b{color:#aa371e}
+    article{padding:var(--pad)}
+    h1{margin:0 0 1.15rem;font-size:clamp(1.42rem,5vw,1.8rem);line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+    section+section{margin-top:20px;padding-top:20px;border-top:1px solid #dce5e1}
+    h2{display:flex;align-items:center;gap:9px;margin:0;font-size:1.1rem;line-height:1.3;letter-spacing:-.018em}
+    h2 span{border-radius:50%;background:#ffe5a3;color:#57390c;display:grid;place-items:center;font-size:.95rem;width:1.78rem;height:1.78rem;flex:none}
+    p{margin:9px 0 14px}
+    small{display:block;color:#466167;font-size:.89rem;line-height:1.43;margin-top:10px}
+    a,button{color:#075755;font:inherit;font-weight:740;cursor:pointer}
+    button,#visit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;font-size:1rem;line-height:1.35;text-align:center;border-radius:9px;padding:11px 9px;border:0;text-decoration:none}
+    button{color:white;background:#086f6e}
+    button:enabled:hover{background:#064f54}
+    button:disabled{background:#edf1ef;color:#536366;cursor:default}
+    #visit{margin-top:15px;background:#dff0eb}
+    #visit:hover{background:#c9e6de}
+    main:has(#backup:disabled) #visit,main:has(#backup[data-started]) #visit{color:white;background:#086f6e}
+    main:has(#backup:disabled) #visit:hover,main:has(#backup[data-started]) #visit:hover{background:#064f54}
+    button[data-started]{color:#075755;background:#dff0eb}
+    button[data-started]:enabled:hover{background:#c9e6de}
+    svg{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    a:focus-visible,button:focus-visible{outline:3px solid #c54829;outline-offset:3px}
+    #offline{display:block;text-align:center;margin-top:15px;font-size:.92rem}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="nessie.webp" width="56" height="56" alt="">
+      <span>Nessie <b>Quest</b></span>
+    </header>
+    <article>
+      <h1 id="heading">Nimm deine Sterne mit</h1>
+      <section>
+        <h2><span>1</span> Hier sichern</h2>
+        <p id="status" role="status">Für die Sicherung brauchst du JavaScript und den Browser, in dem du gespielt hast.</p>
+        <button id="backup" type="button" disabled aria-describedby="status">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Stand als Datei sichern
+        </button>
+        <small id="receipt" role="status" hidden></small>
+      </section>
+      <section>
+        <h2><span>2</span> Im neuen Spiel laden</h2>
+        <p>Öffne ganz unten <strong>Hilfe &amp; Spielstand → Stand laden</strong>. Wähle die Datei aus deinen <strong>Downloads</strong> und bestätige mit <strong>Laden</strong>.</p>
+        <small>Lade die Datei nur beim ersten Wechsel. „Laden“ ersetzt den Stand auf der neuen Seite.</small>
+        <a id="visit" href="https://nessie.nivoc.workers.dev/">
+          Zur neuen Version
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a id="offline" href="https://nessie.nivoc.workers.dev/Nessie-Quest.html" hidden>Offline-Spiel herunterladen</a>
+      </section>
+    </article>
+  </main>
+  <script>// Die Seite bleibt bis zum Klick geöffnet. Lesen und Sichern ändern den alten Stand nicht.
+(()=>{
+  'use strict';
+  const site='https://nessie.nivoc.workers.dev';
+  const key='nessie.quest.7.v1';
+  const el=id=>document.getElementById(id);
+  const valid=/^(?:(?:original|farbspiel|nordisch)\/)?(?:hoerspiel(?:-(?:bell|bobby|festival|dinner|crane))?|papier(?:-(?:[1-6]|code|spiele))?|schreibcoach)$|^(?:original|farbspiel|nordisch|umzug)$/;
+  let raw='',old=null,look='',unavailable=false;
+  try{
+    raw=localStorage.getItem(key)||'';
+    const value=localStorage.getItem(key+'.look');
+    if(['nord','original','farbspiel'].includes(value))look=value;
+    if(raw)old=JSON.parse(raw);
+  }catch{unavailable=true;}
+  const saved=old?.version===1&&Number.isSafeInteger(old.stars)&&old.stars>=0;
+  // Ein Lesezeichen behält sein Ziel. Die Datei wird im Spiel ausdrücklich ausgewählt.
+  function setDestination(){
+    const hash=location.hash.slice(1).toLowerCase();
+    const fragment=[look?'wechsel-'+look:'',valid.test(hash)?hash:''].filter(Boolean).join('/');
+    el('visit').href=site+'/'+(fragment?'#'+fragment:'');
+  }
+  setDestination();
+  addEventListener('hashchange',setDestination);
+  const status=el('status'),backup=el('backup'),receipt=el('receipt');
+  if(el('note'))el('note').hidden=false; // Frühere zwischengespeicherte HTML-Fassung
+  if(saved){
+    const stars=old.stars===1?'1 Stern':old.stars+' Sterne';
+    status.textContent='Du hast hier '+stars+' gesammelt. Die Datei enthält auch deine Texte. Dein alter Stand bleibt hier erhalten.';
+    backup.hidden=false;
+    backup.disabled=false;
+    backup.onclick=()=>{
+      const blob=new Blob([JSON.stringify({nessie:1,state:old})],{type:'application/json'});
+      const link=document.createElement('a');
+      link.download='Nessie-Spielstand-GitHub.json';
+      link.href=URL.createObjectURL(blob);
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      backup.dataset.started='true';
+      if(receipt){
+        receipt.textContent='Für Schritt 2 brauchst du die Datei „'+link.download+'“ aus deinen Downloads.';
+        receipt.hidden=false;
+      }
+    };
+  }else{
+    status.textContent=(unavailable||raw?'Der Browser konnte den alten Stand nicht lesen.':'In diesem Browser ist kein alter Stand gespeichert.')+' Öffne diese Seite auf dem Gerät und im Browser, in dem du gespielt hast.';
+  }
+  if(location.hash!=='#abholen'||!window.opener)return;
+  // Der bestehende manuelle Abruf aus der Hilfe funktioniert weiterhin auf ausdrückliche Anfrage.
+  const owner=window.opener;
+  function receive(e){
+    if(e.origin!==site||e.source!==owner||e.data!=='nessie-abholen-1')return;
+    removeEventListener('message',receive);
+    owner.postMessage({type:'nessie-stand-1',raw:saved&&raw.length<=3000000?raw:''},site);
+    setTimeout(()=>window.close(),350);
+  }
+  addEventListener('message',receive);
+  owner.postMessage('nessie-bereit-1',site);
+})();
+</script>
+</body>
+</html>

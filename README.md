@@ -32,13 +32,14 @@ Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien komme
 
 ## Wenn du schon auf GitHub gespielt hast
 
-Die [bisherige Adresse](https://nivoc.github.io/nessie-quest/) leitet automatisch zu Cloudflare weiter. Auch gedruckte QR-Codes, Lesezeichen und Links zu den Hörgeschichten führen dorthin. Die beiden Adressen haben in jedem Browser ihren eigenen Speicher.
+Die [bisherige Adresse](https://nivoc.github.io/nessie-quest/) zeigt bei jedem Besuch die Sicherungsseite an. Öffne sie auf demselben Gerät und im selben Browser wie beim Spielen.
 
-Öffne [deinen bisherigen Spielstand](https://nivoc.github.io/nessie-quest/#sicherung) im Browser, in dem du gespielt hast. Wähle **Spielstand mitnehmen** und dann auf der neuen Seite **Stand holen**. Ein zweites Fenster öffnet sich kurz. Vergleiche die Sterne und wähle **Laden**. Damit ersetzt du den Spielstand auf der neuen Seite. Die Kopie erfolgt im Browser und der Stand auf der alten Seite bleibt erhalten. Der Spitzname ist freiwillig und kann auf der neuen Seite neu gewählt werden.
+1. Wähle **Stand als Datei sichern**. Die Datei `Nessie-Spielstand-GitHub.json` enthält auch deine Texte. Dein alter Stand bleibt im Browser erhalten.
+2. Klicke auf **Zur neuen Version**. Öffne ganz unten im Spiel **Hilfe & Spielstand → Stand laden**. Wähle die Datei aus deinen Downloads, vergleiche die Sterne und bestätige mit **Laden**. Damit ersetzt du den Stand auf der neuen Seite.
 
-Wenn du das Gerät wechselst oder das zweite Fenster gesperrt ist, wähle auf der früheren Seite **Stand als Datei sichern**. Öffne die Datei im [neuen Spiel](https://nessie.nivoc.workers.dev/) unter **Hilfe & Spielstand → Stand laden**.
+Die Datei brauchst du nur beim ersten Wechsel. Wenn du schon gewechselt hast, kannst du direkt [weiterspielen](https://nessie.nivoc.workers.dev/). Auch Lesezeichen und QR-Codes zu den Hörgeschichten und Papiermissionen behalten beim Klick auf **Zur neuen Version** ihr Ziel. Den freiwilligen Spitznamen kannst du dort neu wählen.
 
-GitHub Pages veröffentlicht nur den Ordner `docs/` für diese Weiterleitung und die Übernahme. Die übrigen Dateien im Repository sind die Quellen für die separat bereitgestellte Cloudflare-Version.
+GitHub Pages veröffentlicht nur den Ordner `docs/` für die Sicherungsseite und frühere Links. Die übrigen Dateien im Repository sind die Quellen für die separat bereitgestellte Cloudflare-Version.
 
 ## Optionaler Schreibcoach
 

@@ -7,45 +7,68 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f8f6ed">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
-  <title>Nessie Quest · Neue Adresse</title>
-  <link rel="canonical" href="https://nessie.nivoc.workers.dev/">
+  <title>Nessie Quest · Spielstand sichern</title>
   <link rel="icon" href="data:,">
-  <noscript><meta http-equiv="refresh" content="0;url=https://nessie.nivoc.workers.dev/"></noscript>
   <style>
-  *{box-sizing:border-box}
-  body{min-height:100vh;min-height:100svh;display:grid;place-items:center;margin:0;padding:16px;background:#f8f6ed;color:#153943;font:450 1rem/1.53 system-ui,sans-serif}
-  main{width:min(100%,29rem);overflow:hidden;border-radius:14px;background:white;border:1px solid #d5dfd9}
-  .title{display:flex;align-items:center;gap:12px;padding:12px 23px;background:#e1efea;color:#064f54;font-size:1.28rem;font-weight:840;letter-spacing:-.03em}
-  b{color:#aa371e}
-  section{padding:clamp(17px,5vw,25px)}
-  h1{margin:0;font:820 1.65rem/1.18 system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance}
-  p{margin:12px 0 17px}
-  .actions{display:grid;gap:9px}
-  a,button{display:block;font:inherit;font-weight:730;font-size:.96rem;line-height:1.3;text-align:center;color:#064f54;border:0;text-decoration:underline;padding:12px 8px;cursor:pointer;background:transparent}
-  .primary,.file{border-radius:8px;text-decoration:none}
-  .primary{background:#086f6e;color:white}
-  .file{background:#e1efea}
-  .primary:hover{background:#064f54}
-  .file:hover{background:#cae2db}
-  a:focus-visible,button:focus-visible{outline:3px solid #c54829;outline-offset:3px}
-  small{display:block;font-size:.87rem;color:#476368;margin-top:12px}
-  [hidden]{display:none}
+    *{box-sizing:border-box}
+    body{min-height:100vh;min-height:100svh;display:grid;place-items:center;margin:0;padding:clamp(10px,4vw,25px);background:#f8f6ed;color:#153943;font:450 1rem/1.48 system-ui,sans-serif}
+    main{--pad:clamp(17px,5vw,29px);width:min(100%,31rem);min-width:0;overflow-wrap:anywhere;overflow:hidden;border-radius:18px;background:white;border:1px solid #d5dfd9}
+    header{display:flex;align-items:center;gap:12px;padding:12px var(--pad);background:#e1efea;color:#064f54;font-size:1.28rem;font-weight:840;letter-spacing:-.03em}
+    header img{flex:none}
+    header b{color:#aa371e}
+    article{padding:var(--pad)}
+    h1{margin:0 0 1.15rem;font-size:clamp(1.42rem,5vw,1.8rem);line-height:1.18;letter-spacing:-.035em;text-wrap:balance}
+    section+section{margin-top:20px;padding-top:20px;border-top:1px solid #dce5e1}
+    h2{display:flex;align-items:center;gap:9px;margin:0;font-size:1.1rem;line-height:1.3;letter-spacing:-.018em}
+    h2 span{border-radius:50%;background:#ffe5a3;color:#57390c;display:grid;place-items:center;font-size:.95rem;width:1.78rem;height:1.78rem;flex:none}
+    p{margin:9px 0 14px}
+    small{display:block;color:#466167;font-size:.89rem;line-height:1.43;margin-top:10px}
+    a,button{color:#075755;font:inherit;font-weight:740;cursor:pointer}
+    button,#visit{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:48px;font-size:1rem;line-height:1.35;text-align:center;border-radius:9px;padding:11px 9px;border:0;text-decoration:none}
+    button{color:white;background:#086f6e}
+    button:enabled:hover{background:#064f54}
+    button:disabled{background:#edf1ef;color:#536366;cursor:default}
+    #visit{margin-top:15px;background:#dff0eb}
+    #visit:hover{background:#c9e6de}
+    main:has(#backup:disabled) #visit,main:has(#backup[data-started]) #visit{color:white;background:#086f6e}
+    main:has(#backup:disabled) #visit:hover,main:has(#backup[data-started]) #visit:hover{background:#064f54}
+    button[data-started]{color:#075755;background:#dff0eb}
+    button[data-started]:enabled:hover{background:#c9e6de}
+    svg{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+    a:focus-visible,button:focus-visible{outline:3px solid #c54829;outline-offset:3px}
+    #offline{display:block;text-align:center;margin-top:15px;font-size:.92rem}
+    [hidden]{display:none!important}
   </style>
 </head>
 <body>
   <main>
-    <div class="title"><img src="assets/nord/n-0.webp" width="60" height="60" alt=""><span>Nessie <b>Quest</b></span></div>
-    <section>
-      <h1 id="heading">Nessie ist umgezogen</h1>
-      <p role="status" id="status">Die Reise geht unter der neuen Adresse weiter.</p>
-      <div class="actions">
-        <a id="take" class="primary" href="https://nessie.nivoc.workers.dev/#umzug" hidden>Spielstand mitnehmen</a>
-        <button id="backup" class="file" type="button" hidden>Stand als Datei sichern</button>
-        <a id="visit" href="https://nessie.nivoc.workers.dev/" class="primary">Zum Spiel</a>
-      </div>
-      <small id="note" hidden>Die Datei enthält auch deine Texte. Bewahre sie bei dir auf. Im Spiel öffnest du sie unter „Hilfe &amp; Spielstand → Stand laden“.</small>
-    </section>
+    <header>
+      <img src="assets/nord/n-0.webp" width="56" height="56" alt="">
+      <span>Nessie <b>Quest</b></span>
+    </header>
+    <article>
+      <h1 id="heading">Nimm deine Sterne mit</h1>
+      <section>
+        <h2><span>1</span> Hier sichern</h2>
+        <p id="status" role="status">Für die Sicherung brauchst du JavaScript und den Browser, in dem du gespielt hast.</p>
+        <button id="backup" type="button" disabled aria-describedby="status">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Stand als Datei sichern
+        </button>
+        <small id="receipt" role="status" hidden></small>
+      </section>
+      <section>
+        <h2><span>2</span> Im neuen Spiel laden</h2>
+        <p>Öffne ganz unten <strong>Hilfe &amp; Spielstand → Stand laden</strong>. Wähle die Datei aus deinen <strong>Downloads</strong> und bestätige mit <strong>Laden</strong>.</p>
+        <small>Lade die Datei nur beim ersten Wechsel. „Laden“ ersetzt den Stand auf der neuen Seite.</small>
+        <a id="visit" href="https://nessie.nivoc.workers.dev/">
+          Zur neuen Version
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <a id="offline" href="https://nessie.nivoc.workers.dev/Nessie-Quest.html" hidden>Offline-Spiel herunterladen</a>
+      </section>
+    </article>
   </main>
-  <script src="weiter.js?v=2"></script>
+  <script src="weiter.js?v=3"></script>
 </body>
 </html>
