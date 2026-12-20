@@ -9,7 +9,7 @@ const paperStops=[
   [9,'Das letzte Versteck','Im Gitarrenkoffer liegt ein nasser Stofffetzen. Welches Kleidungsstück könnte es sein? Löse 6A. Danach entscheidest du zwischen Chat und Reisetipp.','Welches englische Wort für Regenmantel steht in Zeile 5 von Blatt 4?','Alle Spuren zählen. Sprich den Fundort auf Englisch aus und öffne mit der Zahl aus 5B das Versteck.']
 ];
 const caseWord='LOCKER';
-const paperFiles=['01-Nessies-Fallakte.pdf','03-Nessies-Tischspiele.pdf','04-Nessies-Bildkarten.pdf'];
+const paperFiles=['01-Nessies-Fallakte.pdf','03-Nessies-Tischspiele.pdf','04-Nessies-Bildkarten.pdf','05-Nessies-Bildkarten-Farbspiel.pdf'];
 function isPaperState(p){
   return p && Number.isInteger(p.clues)&&p.clues>=0&&p.clues<=63&&Number.isInteger(p.extras)&&p.extras>=0&&p.extras<=3&&
     typeof p.open==='boolean'&&(!p.open||p.clues===63);
@@ -55,7 +55,7 @@ function paperPDF(i){
     }
     href=offlinePapers.get(key);
   }
-  return '<a class="btn soft sheet-pdf" href="'+href+'" download="'+file+'">'+ic('printer')+['Fallakte','Tischspiele','Bildkarten'][i]+' (PDF)</a>';
+  return '<a class="btn soft sheet-pdf" href="'+href+'" download="'+file+'">'+ic('printer')+['Fallakte','Tischspiele','Bildkarten','Bildkarten'][i]+' (PDF)</a>';
 }
 function caseTabs(cur){
   return '<div class="case-tabs" role="group" aria-label="Blatt wählen">'+paperStops.map((s,i)=>

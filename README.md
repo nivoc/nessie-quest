@@ -11,7 +11,7 @@ Hilf Nessie, zwei Schlösser zu öffnen. In zwölf kurzen Missionen trainierst d
 
 ## Bilder und Hörspiele
 
-Wechsle oben über **Bilder** zwischen [Original](https://nivoc.github.io/nessie-quest/#original) und [Nordisch](https://nivoc.github.io/nessie-quest/#nordisch). Dein Spielstand bleibt gleich.
+Unter **Bilder** kannst du dir eine von drei Welten aussuchen. Im [Original](https://nivoc.github.io/nessie-quest/#original) schwimmt Nessie durch einen blauen See. [Nordisch](https://nivoc.github.io/nessie-quest/#nordisch) sieht aus wie ein gedrucktes Bilderbuch. In [Farbspiel](https://nivoc.github.io/nessie-quest/#farbspiel) reist du durch eine Miniaturwelt in Rot, Rosa und Gelb. Der Browser merkt sich deine Wahl. Dein Spielstand bleibt gleich.
 
 Unter [Hörspiele](https://nivoc.github.io/nessie-quest/#hoerspiel) kannst du fünf Lesegeschichten mit Geräuschen oder nur mit Stimme hören. Tippe auf den kleinen Lautsprecher neben einer Zeile, um sie nachzusprechen. In [The bell that saved the show](https://nivoc.github.io/nessie-quest/#hoerspiel-bell) schlägt die Glocke auf eins und drei. Klatsche auf zwei und vier. Nach zwei Takten setzt das aufgenommene Klatschen aus.
 
@@ -22,10 +22,9 @@ In der [Fallakte zum Ausdrucken](papier/01-Nessies-Fallakte.pdf) ist der Pokal f
 - Trage deine Buchstaben in der [Papiermission](https://nivoc.github.io/nessie-quest/#papier) ein. Für Tag 1 reichen die ersten drei. Der [Hörtext zu Blatt 5](https://nivoc.github.io/nessie-quest/#papier-5) lässt sich direkt abspielen. Mit dem [ganzen Code](https://nivoc.github.io/nessie-quest/#papier-code) und der Nummer kannst du eine Urkunde freischalten.
 - Wähle bei freien Texten **Auf Papier schreiben** und vergleiche deine Antwort selbst mit einem Beispiel. Der Text bleibt auf deinem Blatt.
 - Die [Tischspiele zum Drucken](papier/03-Nessies-Tischspiele.pdf) enthalten ein Brettspiel, ein Verbendomino und 65 Vokabeleinträge zum Falten. Im [Spiel](https://nivoc.github.io/nessie-quest/#papier-spiele) kannst du die Rätsel lösen und bis zu fünf Wortnummern zum Üben auswählen.
+- Die zwölf Bildkarten passen zu den Missionen. Wählt eure Lieblingsausgabe [Nordisch](papier/04-Nessies-Bildkarten.pdf) oder [Farbspiel](papier/05-Nessies-Bildkarten-Farbspiel.pdf). Die Aufgaben sind gleich. Druckt pro Tag eine Seite einseitig aus. Für Hörspiele und Mitklatschen scannt ihr den QR-Code oben rechts.
 
-- Die [zwölf Bildkarten](papier/04-Nessies-Bildkarten.pdf) passen zu den zwölf Missionen. Druckt pro Tag eine Seite einseitig aus. Für Hörspiele und Mitklatschen scannt ihr den QR-Code oben rechts.
-
-Die Offline-Datei enthält die drei Druckvorlagen und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
+Die Offline-Datei enthält die Druckvorlagen in beiden Kartenvarianten und alle Hörtexte. Die gedruckten QR-Codes öffnen die Online-Seite. Verwende für die Sterne am besten immer denselben Browser auf demselben Gerät.
 
 Klick auf „Team!“ für einen freiwilligen Spitznamen. Der Spielstand bleibt im Browser. Über **Hilfe & Spielstand** kannst du ihn als Datei sichern und auf einem anderen Gerät laden. Die Sicherung enthält deine Texte. In der dort angebotenen Offline-Datei stecken auch alle Bilder und Hörtexte.
 
@@ -33,7 +32,7 @@ Die Seite verwendet statisches HTML, CSS und JavaScript. Alle Spieldateien komme
 
 ## Optionaler Schreibcoach
 
-Der geschützte [Schreibcoach](https://nivoc.github.io/nessie-quest/#schreibcoach) ist ein befristetes Zusatzangebot für die Familie. Auf der Online-Seite kannst du in freien Schreibaufgaben einen KI-Tipp anfordern. Erst wenn du den Entwurf geprüft hast und **Tipp anfordern** drückst, übermittelt dein Browser den Text, die Aufgabennummer und den Zugangscode über HTTPS an den zugehörigen Cloudflare Worker. Für den Vorschlag verarbeitet [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/) die Aufgabe mit deinem Entwurf. Nutze erfundene Beispiele und lasse private Informationen weg.
+Der geschützte [Schreibcoach](https://nivoc.github.io/nessie-quest/#schreibcoach) ist bis einschließlich 23. Dezember 2026 für die Familie freigeschaltet. Auf der Online-Seite kannst du in freien Schreibaufgaben einen KI-Tipp anfordern. Erst wenn du den Entwurf geprüft hast und **Tipp anfordern** drückst, übermittelt dein Browser den Text, die Aufgabennummer und den Zugangscode über HTTPS an den zugehörigen Cloudflare Worker. Für den Vorschlag verarbeitet [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/platform/data-usage/) die Aufgabe mit deinem Entwurf. Nutze erfundene Beispiele und lasse private Informationen weg.
 
 Die KI kann sich irren und vergibt keine Punkte. In den Proben, auf Papier und in der Offline-Datei bleibt der Coach aus. Der Selbstcheck und alle Aufgaben sind ohne Code zugänglich.
 
@@ -41,6 +40,6 @@ Die KI kann sich irren und vergibt keine Punkte. In den Proben, auf Papier und i
 
 Eigenständiges Übungsprojekt zu Schottland, passend zu *Green Line 2*, Unit 2. Die Übungen, Zeitvorschläge und Musterlösungen sind Lernhilfen. Freie Texte werden nicht benotet.
 
-- Beide Bildwelten wurden mit OpenAI ImageGen gestaltet. Die zusätzlichen Geräusche und Musikmotive sind eigens für Nessie synthetisiert.
+- Alle drei Bildwelten wurden mit OpenAI ImageGen gestaltet. Die zusätzlichen Geräusche und Musikmotive sind eigens für Nessie synthetisiert.
 - Lokale Sprachsynthese mit Piper. Die britischen Stimmen sind [Alba](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/alba/medium) mit [Daten der University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/3270) unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) sowie [Cori](https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/high) mit LibriVox-Material.
 - Die Lizenzen der Schriften [Fredoka](assets/fredoka-LICENSE.txt) und [Nunito](assets/nunito-LICENSE.txt) liegen im Ordner für die Medien.

@@ -71,10 +71,11 @@ const writingCoach=(()=>{
     modal('Tipp zu deinem Entwurf','<div class="coach-preview">'+esc(text)+'</div><p class="coach-disclosure">'+info+'</p>'+
       '<p class="coach-disclosure"><b>Ist alles ausgedacht?</b> Echte Namen und private Angaben gehören nicht in die Übung.</p>'+
       (familyCode?'<span class="coach-ready">'+ic('check',15)+' Familiencode aktiv</span>':
-       '<label class="code-field">Familiencode<input type="password" id="family-code" autocomplete="off" maxlength="32" autocapitalize="characters" spellcheck="false" placeholder="Vier Gruppen mit je vier Zeichen"></label>')+
+       '<label class="code-field">Familiencode<input type="password" id="family-code" autocomplete="off" maxlength="32" autocapitalize="characters" spellcheck="false" placeholder="Vier Gruppen mit je vier Zeichen"></label><label class="show-code"><input type="checkbox" id="reveal-code"> Code anzeigen</label>')+
       '<p class="coach-message" role="status"></p><div class="row between space">'+btn('close','Abbrechen','link')+
       btn('coachSend','Tipp anfordern','btn','hint')+'</div>');
     const input=$('#family-code');
+    $('#reveal-code')?.addEventListener('change',e=>{input.type=e.target.checked?'text':'password'});
     if(input&&matchMedia('(pointer:fine)').matches)input.focus();
     input?.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.repeat&&!e.isComposing){e.preventDefault();send();}});
   }
@@ -88,7 +89,7 @@ const writingCoach=(()=>{
       status.textContent='Prüfe den Familiencode. Er hat vier Gruppen mit je vier Zeichen.';field?.focus();return;
     }
     button.disabled=true;button.textContent='Nessie liest …';
-    if(field)field.disabled=true;
+    if(field){field.type='password';field.disabled=true;$('#reveal-code').checked=false;$('#reveal-code').disabled=true;}
     status.textContent='Ich suche einen hilfreichen Tipp für deinen nächsten Versuch.';
     const controller=new AbortController();pending=controller;
     const timeout=setTimeout(()=>controller.abort(),30000);
@@ -124,7 +125,8 @@ const writingCoach=(()=>{
     }finally{
       clearTimeout(timeout);
       if(controller===pending)pending=null;
-      button.disabled=false;button.innerHTML=ic('hint')+'Tipp anfordern';if(field)field.disabled=false;
+      button.disabled=false;button.innerHTML=ic('hint')+'Tipp anfordern';
+      if(field?.isConnected){field.disabled=false;$('#reveal-code').disabled=false;}
     }
     function prepareAgain(){pending=null;prepare();}
   }
